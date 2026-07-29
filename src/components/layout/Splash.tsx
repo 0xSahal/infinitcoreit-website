@@ -2,19 +2,16 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useSyncExternalStore } from 'react';
-import { LogoMark } from '@/components/ui/Logo';
-import { siteConfig } from '@/config/site';
+import { LogoFull } from '@/components/ui/Logo';
 
 export const SPLASH_KEY = 'icit:splash';
-const HOLD_MS = 1200;
+const HOLD_MS = 1250;
 const EASE = [0.16, 1, 0.3, 1] as const; // ease-out-expo
 
 /**
  * Inline, render-blocking script. Marks the document before first paint when
  * this session has already seen the splash, so a returning visitor never sees
  * the overlay flash in and out. Mirrors the technique next-themes uses.
- *
- * Kept tiny and dependency-free; it runs before React exists.
  */
 export function SplashScript() {
   const js = `try{if(sessionStorage.getItem('${SPLASH_KEY}'))document.documentElement.setAttribute('data-splash','seen')}catch(e){}`;
@@ -51,7 +48,7 @@ const getSnapshot = () => {
   return !dismissed;
 };
 
-/** The server never renders the overlay; only a live session can have "not seen it yet". */
+/** The server never renders the overlay; only a live session can be "unseen". */
 const getServerSnapshot = () => false;
 
 export function dismissSplash() {
@@ -65,6 +62,27 @@ export function dismissSplash() {
   }
   document.documentElement.setAttribute('data-splash', 'seen');
   listeners.forEach((listener) => listener());
+}
+
+/** Thin rule that draws out from its centre. The "engineered" cue. */
+function FrameRule({
+  className,
+  axis,
+  delay,
+}: {
+  className: string;
+  axis: 'x' | 'y';
+  delay: number;
+}) {
+  return (
+    <motion.span
+      aria-hidden="true"
+      initial={{ scaleX: axis === 'x' ? 0 : 1, scaleY: axis === 'y' ? 0 : 1 }}
+      animate={{ scaleX: 1, scaleY: 1 }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+      className={`pointer-events-none absolute bg-white/12 ${className}`}
+    />
+  );
 }
 
 export function Splash() {
@@ -115,15 +133,15 @@ export function Splash() {
           initial={{ opacity: 1 }}
           exit={{
             clipPath: 'inset(0% 0% 100% 0%)',
-            transition: { duration: 0.72, ease: EASE },
+            transition: { duration: 0.78, ease: EASE },
           }}
-          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-navy-deep"
+          className="fixed inset-0 z-[90] overflow-hidden bg-navy-deep"
         >
-          {/* The same hairline field as the hero, so the reveal feels like one
+          {/* Same hairline field as the hero, so the hand-off reads as one
               continuous surface rather than two screens. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.05]"
+            className="pointer-events-none absolute inset-0 opacity-[0.055]"
             style={{
               backgroundImage:
                 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
@@ -131,35 +149,75 @@ export function Splash() {
             }}
           />
 
+          {/* Depth behind the lockup, in the brand blue. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgb(59 130 255 / 0.16), transparent 68%)',
+            }}
+          />
+
+          {/* Inset frame. Four rules drawing out from their centres. */}
+          <FrameRule className="top-6 right-6 left-6 h-px origin-center sm:top-9 sm:right-9 sm:left-9" axis="x" delay={0.06} />
+          <FrameRule className="right-6 bottom-6 left-6 h-px origin-center sm:right-9 sm:bottom-9 sm:left-9" axis="x" delay={0.06} />
+          <FrameRule className="top-6 bottom-6 left-6 w-px origin-center sm:top-9 sm:bottom-9 sm:left-9" axis="y" delay={0.14} />
+          <FrameRule className="top-6 right-6 bottom-6 w-px origin-center sm:top-9 sm:right-9 sm:bottom-9" axis="y" delay={0.14} />
+
+          {/* Content, lifting away as the panel wipes up. */}
           <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="relative"
+            exit={{ y: -26, opacity: 0, transition: { duration: 0.5, ease: EASE } }}
+            className="absolute inset-0 flex flex-col items-center justify-center px-8"
           >
-            {/* Forced to the reversed variant: this backdrop is navy in both
-                themes, so the theme-following mark would vanish on light. */}
-            <LogoMark on="dark" className="h-16 sm:h-20" />
+            {/*
+              The lockup is revealed by a clip wipe rather than a fade, then a
+              single specular sweep passes across it. The sweep suits artwork
+              that is already a metal-like gradient, and it is the one moment
+              of flourish the whole site allows itself.
+            */}
+            <div className="relative overflow-hidden">
+              <motion.div
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)', y: 18 }}
+                animate={{ clipPath: 'inset(0% 0% 0% 0%)', y: 0 }}
+                transition={{ duration: 1, delay: 0.1, ease: EASE }}
+              >
+                <LogoFull on="dark" className="h-24 sm:h-32 lg:h-36" />
+              </motion.div>
+
+              <motion.span
+                aria-hidden="true"
+                initial={{ x: '-140%' }}
+                animate={{ x: '140%' }}
+                transition={{ duration: 1.15, delay: 0.42, ease: [0.4, 0, 0.2, 1] }}
+                className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-18deg] mix-blend-screen"
+                style={{
+                  background:
+                    'linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent)',
+                }}
+              />
+            </div>
+
+            {/* Progress rule, filling across the hold. */}
+            <div className="relative mt-10 h-px w-44 overflow-hidden bg-white/12 sm:w-56">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: HOLD_MS / 1000, ease: 'linear' }}
+                className="absolute inset-0 origin-left bg-accent"
+              />
+            </div>
           </motion.div>
 
-          {/* A rule that draws itself over the hold: the progress cue, doubling
-              as the brand line beneath the mark. */}
-          <div className="relative mt-7 h-px w-40 overflow-hidden bg-white/12">
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: HOLD_MS / 1000, ease: 'linear' }}
-              className="h-full w-full origin-left bg-accent"
-            />
-          </div>
-
+          {/* Skip affordance. Small, honest, and the interaction it describes
+              is already wired to pointer, key, wheel and touch. */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
-            className="mt-5 font-display text-[0.6875rem] tracking-[0.34em] text-white/45 uppercase"
+            transition={{ duration: 0.5, delay: 0.7, ease: EASE }}
+            exit={{ opacity: 0, transition: { duration: 0.25 } }}
+            className="absolute inset-x-0 bottom-12 text-center text-[0.6875rem] tracking-[0.28em] text-white/35 uppercase sm:bottom-16"
           >
-            {siteConfig.tagline.replace(/\.$/, '')}
+            Click anywhere to skip
           </motion.p>
         </motion.div>
       )}
