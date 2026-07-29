@@ -73,12 +73,46 @@ section), `SocialIcon`.
 variant picks one. A state-based hydration guard trips React's `set-state-in-effect` rule and
 causes a cascading render on every mount.
 
-### The logo
+### The logo — do not redraw it
 
-`src/components/ui/Logo.tsx` draws the infinity mark as **inline SVG**, rebuilt from
-`public/images/logo-reference.jpeg`. The supplied file is a JPEG on solid white, so it would
-sit in a white box on the dark theme. Drawing it means it recolours with the theme, stays sharp
-at any size, and costs no network request. Keep the JPEG as the reference; do not render it.
+**The logo is the client's supplied artwork and must never be recreated, traced, or
+substituted.** An earlier attempt redrew the mark as inline SVG; it was wrong and was reverted.
+Only two kinds of processing are allowed: removing the background, and resizing.
+
+Everything under `public/images/` is generated from `logo-reference.jpeg` (the file as supplied)
+by scripts, so it is reproducible and reviewable:
+
+| Script | Produces | What it does |
+| --- | --- | --- |
+| `scripts/inspect-logo.mjs` | nothing, prints | Measures the ink bounding boxes and the mark/wordmark/tagline bands |
+| `scripts/build-logo-assets.mjs` | `logo-full.png`, `logo-mark.png` | Removes the white backdrop. **Colours, proportions and spacing are untouched.** |
+| `scripts/build-logo-dark.mjs` | `logo-full-dark.png`, `logo-mark-dark.png` | The reversed "on dark" lockup |
+| `scripts/build-icons.mjs` | `src/app/icon.png`, `apple-icon.png` | Favicons: the mark on a navy plate |
+| `scripts/logo-proof.mjs` | `logo-proof.png` (gitignored) | Renders both variants over both theme backgrounds to eyeball |
+
+Two details worth knowing before changing any of it:
+
+- **Background removal thresholds are tuned tight** (`CLEAR_AT = 242`). The source is a JPEG, so
+  every edge carries compression ringing: near-white pixels hugging the artwork. A looser cut
+  keeps them as low-alpha pixels, invisible on white but a visible pale halo on dark.
+- **The dark variant exists out of necessity, not preference.** The original navy measures
+  **1.00:1** against the dark theme background, i.e. the exact same colour, so half the mark and
+  the whole word "INFINIT" disappear. `build-logo-dark.mjs` inverts **lightness only** in HSL,
+  leaving hue and saturation alone: the navy lifts to a pale blue-white (13.6:1) and the brand
+  blue stays visually identical. Nothing about the shape or spacing changes.
+
+`Logo.tsx` renders **both** variants and toggles them with the `dark:` variant rather than
+reading `useTheme()`, so markup is identical across hydration and there is no flash of the wrong
+lockup. It exports:
+
+- `LogoMark` — the infinity mark alone (real artwork)
+- `Logo` — header lockup: the mark beside "INFINITCORE IT" set in the site face, following the
+  logo's own colour split. The full stacked lockup would render its wordmark ~5px tall at header
+  height, which is why the header uses this instead.
+- `LogoFull` — the complete stacked lockup exactly as supplied. Used in the footer.
+
+If the client supplies a new logo, replace `logo-reference.jpeg` and re-run the four scripts.
+Do not hand-edit anything in `public/images/`.
 
 ## Structure
 

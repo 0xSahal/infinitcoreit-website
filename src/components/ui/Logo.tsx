@@ -1,74 +1,80 @@
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
 
-/**
- * The InfinitCore mark, rebuilt as vector geometry from
- * public/images/logo-reference.jpeg.
- *
- * The supplied file is a JPEG on solid white, which would sit in a white box on
- * the dark theme. Drawing it instead means it recolors with the theme, stays
- * sharp at any size, and costs no network request.
- *
- * Two interlocking hexagonal loops forming an infinity, plus the floating
- * diamond above the crossing point.
- */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 120 76"
-      fill="none"
-      aria-hidden="true"
-      className={cn('h-9 w-auto', className)}
-    >
-      <defs>
-        <linearGradient id="ic-mark" x1="6" y1="70" x2="114" y2="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="var(--navy)" />
-          <stop offset="52%" stopColor="var(--accent-strong)" />
-          <stop offset="100%" stopColor="var(--accent)" />
-        </linearGradient>
-        <linearGradient id="ic-diamond" x1="52" y1="0" x2="70" y2="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="var(--accent-strong)" />
-          <stop offset="100%" stopColor="var(--accent)" />
-        </linearGradient>
-      </defs>
+import markLight from '../../../public/images/logo-mark.png';
+import markDark from '../../../public/images/logo-mark-dark.png';
+import fullLight from '../../../public/images/logo-full.png';
+import fullDark from '../../../public/images/logo-full-dark.png';
 
-      {/* Left hexagonal loop, opening toward the crossing */}
-      <path
-        d="M45.5 26.5 L33 19 A6 6 0 0 0 27 19 L9.5 29.5 A6 6 0 0 0 6.5 34.7 L6.5 55.3 A6 6 0 0 0 9.5 60.5 L27 70.7 A6 6 0 0 0 33 70.7 L50.5 60.5 A6 6 0 0 0 53.5 55.3 L53.5 45"
-        stroke="url(#ic-mark)"
-        strokeWidth="11"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+/*
+ * These are the supplied artwork, not a redraw. `scripts/build-logo-assets.mjs`
+ * only removes the white backdrop from the source JPEG; colours, proportions
+ * and spacing are untouched.
+ *
+ * The `-dark` files are the reversed ("on dark") lockup produced by
+ * `scripts/build-logo-dark.mjs`. It inverts lightness only, so the hue and the
+ * brand blue are identical and just the navy lifts to a pale blue-white. It
+ * exists because the original navy measures 1.00:1 against the dark theme
+ * background, i.e. literally invisible.
+ *
+ * Both variants are rendered and toggled with the `dark:` variant rather than
+ * read from `useTheme()`. That keeps the markup identical across hydration and
+ * avoids a flash of the wrong lockup on first paint.
+ */
+
+function ThemedLogoImage({
+  light,
+  dark,
+  alt,
+  className,
+  priority,
+}: {
+  light: typeof markLight;
+  dark: typeof markDark;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  // No `sizes` on purpose. These render at a fixed CSS size, so letting Next
+  // emit a density-based srcset (1x/2x) keeps them sharp on HiDPI screens;
+  // a width-based `sizes` would pin everyone to the 1x asset.
+  return (
+    <>
+      <Image
+        src={light}
+        alt={alt}
+        priority={priority}
+        className={cn('w-auto dark:hidden', className)}
       />
-      {/* Right hexagonal loop, mirrored */}
-      <path
-        d="M74.5 49.5 L87 57 A6 6 0 0 0 93 57 L110.5 46.5 A6 6 0 0 0 113.5 41.3 L113.5 20.7 A6 6 0 0 0 110.5 15.5 L93 5.3 A6 6 0 0 0 87 5.3 L69.5 15.5 A6 6 0 0 0 66.5 20.7 L66.5 31"
-        stroke="url(#ic-mark)"
-        strokeWidth="11"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <Image
+        src={dark}
+        alt=""
+        aria-hidden="true"
+        priority={priority}
+        className={cn('hidden w-auto dark:block', className)}
       />
-      {/* The diagonal that ties both loops into an infinity */}
-      <path
-        d="M26 62 L94 14"
-        stroke="url(#ic-mark)"
-        strokeWidth="11"
-        strokeLinecap="round"
-      />
-      {/* Floating diamond */}
-      <rect
-        x="60.5"
-        y="0.7"
-        width="15"
-        height="15"
-        rx="3"
-        transform="rotate(45 68 8.2)"
-        fill="url(#ic-diamond)"
-      />
-    </svg>
+    </>
   );
 }
 
+/** The infinity mark on its own. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <ThemedLogoImage
+      light={markLight}
+      dark={markDark}
+      alt={`${siteConfig.name} mark`}
+      className={cn('h-9', className)}
+      priority
+    />
+  );
+}
+
+/**
+ * Horizontal lockup for the header: the real mark beside the name set in the
+ * site face, following the logo's own colour split.
+ */
 export function Logo({
   className,
   markClassName,
@@ -82,7 +88,7 @@ export function Logo({
 
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <LogoMark className={cn('h-8 w-auto shrink-0', markClassName)} />
+      <LogoMark className={cn('h-8', markClassName)} />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[0.95rem] font-extrabold tracking-[0.14em] whitespace-nowrap">
           <span className="text-text-primary">{nameParts.primary}</span>
@@ -95,5 +101,17 @@ export function Logo({
         )}
       </span>
     </span>
+  );
+}
+
+/** The complete stacked lockup exactly as supplied. Used where it has room. */
+export function LogoFull({ className }: { className?: string }) {
+  return (
+    <ThemedLogoImage
+      light={fullLight}
+      dark={fullDark}
+      alt={`${siteConfig.name} — ${siteConfig.tagline}`}
+      className={cn('h-24', className)}
+    />
   );
 }

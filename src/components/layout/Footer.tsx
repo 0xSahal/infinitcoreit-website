@@ -3,7 +3,7 @@ import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { footerNav } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { Container } from '@/components/ui/Container';
-import { Logo } from '@/components/ui/Logo';
+import { LogoFull } from '@/components/ui/Logo';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
@@ -53,7 +53,9 @@ export function Footer() {
         {/* Columns */}
         <div className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.3fr]">
           <div>
-            <Logo showTagline />
+            {/* The footer has the room, so it carries the complete supplied
+                lockup rather than the compact header variant. */}
+            <LogoFull className="h-[5.5rem]" />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-text-secondary">
               {siteConfig.shortDescription}
             </p>
