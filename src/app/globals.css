@@ -35,6 +35,10 @@
 
   --navy: #0b1533;
   --navy-deep: #070c1c;
+  /* Fixed, theme-independent. The navy band is navy in both themes, so the
+     theme accent is wrong there: on light it resolves to #0044d6, which
+     measures 2.59:1 on navy and fails AA. Measured here: 7.4:1. */
+  --accent-on-navy: #7aa8ff;
 
   --ring: var(--accent);
   --shadow-card: 0 1px 2px rgb(11 21 51 / 0.04), 0 8px 24px rgb(11 21 51 / 0.06);
@@ -94,6 +98,7 @@
 
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
+  --color-accent-on-navy: var(--accent-on-navy);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
@@ -101,6 +106,16 @@
   --radius-card: 1rem;
   --radius-input: 0.625rem;
   --radius-pill: 999px;
+
+  /* Semantic stacking order. Never write arbitrary z values like 999. */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-dropdown: 50;
+  --z-overlay: 60;
+  --z-drawer: 70;
+  --z-splash: 90;
 
   --shadow-card: var(--shadow-card);
   --shadow-lift: var(--shadow-lift);
@@ -162,6 +177,26 @@
   /* Keep the sticky header from covering anchored sections. */
   [id] {
     scroll-margin-top: 6rem;
+  }
+}
+
+/*
+  Splash: hidden before first paint when this session has already seen it, so
+  returning visitors never get a flash of overlay. The attribute is written by a
+  tiny inline script in <head> (see SplashScript), the same no-flash technique
+  next-themes uses for the colour theme.
+
+  Note this only ever HIDES. The real page renders underneath the overlay from
+  first paint, so crawlers, screen readers and anyone who skips are unaffected.
+*/
+[data-splash='seen'] [data-splash-overlay] {
+  display: none !important;
+}
+
+/* Reduced motion means no splash at all, not a shorter one. */
+@media (prefers-reduced-motion: reduce) {
+  [data-splash-overlay] {
+    display: none !important;
   }
 }
 

@@ -1,195 +1,163 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
-import { ArrowRight, BadgeCheck } from 'lucide-react';
-import { CtaButton } from '@/components/ui/CtaButton';
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { images } from '@/data/images';
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/*
+ * Composition rationale, so this does not get "tidied" back into a template:
+ *
+ * One decisive photograph, drenched in the brand navy, carries the whole fold.
+ * The reference brief was Linear/Vercel precision, but that lane is the
+ * saturated default for anything tech-adjacent and has no people in it. This
+ * business is people getting hired, so the discipline is borrowed (exact type,
+ * restrained colour, mechanical motion) and the look is not.
+ *
+ * Deliberately absent, all of them AI tells the brief ruled out:
+ *   - the pill/badge above the headline
+ *   - a floating "200+ placements" metric card
+ *   - an uppercase tracked eyebrow
+ *   - a pair of buttons as the only call to action
+ *
+ * The two doors at the foot of the fold ARE the call to action. They are the
+ * dual-track business made physical: a candidate and an employer each find
+ * their path without either being demoted.
+ */
 
-/** The hero earns a real entrance sequence. Everything else uses Reveal. */
-const line = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75, delay: 0.1 + i * 0.09, ease },
-  }),
-};
+const EASE = [0.16, 1, 0.3, 1] as const; // ease-out-expo
 
-const quickFacts = ['OPT / STEM OPT / H1B', 'US & Canada staffing', '25 training programs'];
+const headline = ['The interview', 'you cannot get.', 'The hire you', 'cannot make.'];
+
+const doors = [
+  {
+    label: 'I am looking for a role',
+    statement: 'Get in front of someone who can actually hire you',
+    href: '#for-you',
+  },
+  {
+    label: 'I am hiring',
+    statement: 'Fill the role, or get a team that ships',
+    href: '/contact',
+  },
+];
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-  const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '11%']);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  // Lines rise out of a mask. Under reduced motion everything is simply
+  // present: no transform, no stagger, no delay.
+  const line = (i: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { y: '110%' },
+          animate: { y: '0%' },
+          transition: { duration: 1, delay: 0.08 + i * 0.075, ease: EASE },
+        };
+
+  const fade = (delay: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease: EASE },
+        };
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-bg pt-10 pb-20 md:pt-16 lg:pb-28">
-      {/* Ambient glow, anchored behind the copy */}
+    <section className="relative isolate flex min-h-[94svh] flex-col justify-end overflow-hidden bg-navy-deep text-on-navy lg:min-h-[min(94svh,940px)]">
+      {/* ── The photograph ─────────────────────────────────────────── */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image
+          src={images.hero.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Graded to navy so the photo sits inside the brand rather than
+            under it. Left stays near-solid so the headline never depends on
+            the image for legibility. */}
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--navy-deep)_0%,var(--navy-deep)_38%,rgb(7_12_28/0.82)_62%,rgb(7_12_28/0.62)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(7_12_28/0.55)_0%,transparent_28%,transparent_55%,var(--navy-deep)_100%)]" />
+      </div>
+
+      {/* Hairline field: the precision cue, doing the work the glowing orbs
+          would otherwise be doing. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -left-40 h-[38rem] w-[38rem] rounded-full opacity-70 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.055]"
         style={{
-          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 68%)',
+          backgroundImage:
+            'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
         }}
       />
 
-      <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* ── Copy ─────────────────────────────────────────────── */}
-          <div>
-            <motion.div
-              custom={0}
-              variants={line}
-              initial={reduced ? undefined : 'hidden'}
-              animate={reduced ? undefined : 'visible'}
-              className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface py-1.5 pr-4 pl-1.5"
-            >
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent-soft text-accent">
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="text-[0.8125rem] font-medium text-text-secondary">
-                Staffing, consulting and training under one roof
-              </span>
-            </motion.div>
-
-            <h1 className="mt-7 text-[clamp(2.4rem,5.6vw,4.15rem)] leading-[1.03] font-extrabold">
-              <motion.span
-                custom={1}
-                variants={line}
-                initial={reduced ? undefined : 'hidden'}
-                animate={reduced ? undefined : 'visible'}
-                className="block"
-              >
-                The talent side
+      {/* ── Statement ──────────────────────────────────────────────── */}
+      <Container className="relative flex flex-1 flex-col justify-center pt-16 pb-14 md:pt-24 lg:pb-20">
+        <h1 className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+          {headline.map((text, i) => (
+            <span key={text} className="block overflow-hidden pb-[0.08em]">
+              <motion.span className="block" {...line(i)}>
+                {i > 1 ? <span className="text-white/55">{text}</span> : text}
               </motion.span>
-              <motion.span
-                custom={2}
-                variants={line}
-                initial={reduced ? undefined : 'hidden'}
-                animate={reduced ? undefined : 'visible'}
-                className="block"
-              >
-                and the build side.
-              </motion.span>
-              <motion.span
-                custom={3}
-                variants={line}
-                initial={reduced ? undefined : 'hidden'}
-                animate={reduced ? undefined : 'visible'}
-                className="block text-accent"
-              >
-                Handled.
-              </motion.span>
-            </h1>
+            </span>
+          ))}
+        </h1>
 
-            <motion.p
-              custom={4}
-              variants={line}
-              initial={reduced ? undefined : 'hidden'}
-              animate={reduced ? undefined : 'visible'}
-              className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-text-secondary md:text-[1.125rem]"
-            >
-              We get international talent into US and Canadian tech roles, and we give growing
-              companies the engineers, testers and cloud teams to ship what is next. One partner,
-              both sides of the hire.
-            </motion.p>
-
-            <motion.div
-              custom={5}
-              variants={line}
-              initial={reduced ? undefined : 'hidden'}
-              animate={reduced ? undefined : 'visible'}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-            >
-              <CtaButton href="#for-you" size="lg" withArrow={false} className="sm:w-auto">
-                Find your next role
-              </CtaButton>
-              <CtaButton href="/contact" variant="secondary" size="lg">
-                Hire IT talent
-              </CtaButton>
-            </motion.div>
-
-            <motion.ul
-              custom={6}
-              variants={line}
-              initial={reduced ? undefined : 'hidden'}
-              animate={reduced ? undefined : 'visible'}
-              className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-border pt-6"
-            >
-              {quickFacts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2 text-[0.8125rem] text-text-muted">
-                  <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-                  {fact}
-                </li>
-              ))}
-            </motion.ul>
-          </div>
-
-          {/* ── Media ────────────────────────────────────────────── */}
-          <motion.div
-            initial={reduced ? undefined : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }}
-            animate={reduced ? undefined : { clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
-            transition={{ duration: 1.05, delay: 0.24, ease }}
-            className="relative"
-          >
-            <motion.div
-              style={reduced ? undefined : { y: mediaY, scale: mediaScale }}
-              className="relative aspect-[4/5] overflow-hidden rounded-card sm:aspect-[5/4] lg:aspect-[4/4.4]"
-            >
-              <Image
-                src={images.hero.src}
-                alt={images.hero.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="object-cover"
-              />
-              {/* Navy wash keeps the photo on-brand in both themes */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-tr from-navy-deep/85 via-navy/35 to-transparent"
-              />
-
-              {/* Floating stat card */}
-              <div className="absolute right-4 bottom-4 left-4 rounded-xl border border-white/15 bg-navy-deep/70 p-4 backdrop-blur-md sm:right-auto sm:left-5 sm:max-w-[17rem]">
-                <p className="font-display text-[1.75rem] leading-none font-extrabold text-white">
-                  200+
-                </p>
-                <p className="mt-1.5 text-[0.8125rem] leading-snug text-white/70">
-                  candidates placed in full-time roles across the US and Canada
-                </p>
-                <a
-                  href="#process"
-                  className="group mt-3 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-white"
-                >
-                  See how it works
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Accent frame offset behind the photo */}
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -bottom-3 -z-10 h-full w-full rounded-card border border-accent/30"
-            />
-          </motion.div>
-        </div>
+        <motion.p
+          {...fade(0.55)}
+          className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-white/72 md:text-[1.1875rem]"
+        >
+          We place international talent on OPT, STEM OPT and H1B into US and Canadian tech roles,
+          and give growing companies the engineers, testers and cloud teams to ship what is next.
+        </motion.p>
       </Container>
+
+      {/* ── The two doors ──────────────────────────────────────────── */}
+      <motion.div
+        {...fade(0.72)}
+        className="relative border-t border-white/14 bg-navy-deep/40 backdrop-blur-[2px]"
+      >
+        <Container className="grid sm:grid-cols-2">
+          {doors.map((door, i) => (
+            <Link
+              key={door.href}
+              href={door.href}
+              className={[
+                'group relative flex items-start justify-between gap-6 py-7 transition-colors duration-300',
+                'hover:bg-white/[0.045] focus-visible:bg-white/[0.045]',
+                // Hairline between the doors, and above them on mobile where
+                // they stack. Inset so it reads as a rule, not a box.
+                i === 1
+                  ? 'border-t border-white/14 sm:border-t-0 sm:border-l sm:pl-8 lg:pl-12'
+                  : 'sm:pr-8 lg:pr-12',
+              ].join(' ')}
+            >
+              <span className="min-w-0">
+                <span className="block text-[0.9375rem] font-medium text-accent-on-navy">
+                  {door.label}
+                </span>
+                <span className="mt-1.5 block max-w-[26ch] font-display text-[1.0625rem] leading-snug text-white/75 md:text-[1.1875rem]">
+                  {door.statement}
+                </span>
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/22 text-white transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+              >
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </Container>
+      </motion.div>
     </section>
   );
 }

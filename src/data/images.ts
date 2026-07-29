@@ -10,8 +10,18 @@ const UNSPLASH = 'https://images.unsplash.com';
 
 const src = (id: string, w = 1600, q = 78) => `${UNSPLASH}/${id}?w=${w}&q=${q}&auto=format&fit=crop`;
 
+/*
+ * Hero photography note. Rejected during selection, recorded so nobody
+ * re-adds them: photo-1600880292203-757bb62b4baf (colleagues high-fiving) and
+ * photo-1573497019940-1c28c88b4f3e (studio headshot) are the exact
+ * corporate-staffing stock look PRODUCT.md lists as an anti-reference.
+ */
 export const images = {
   hero: {
+    src: src('photo-1541746972996-4e0b0f43e02a', 2000),
+    alt: 'A lit meeting room seen through glass from a dark corridor, a team still working into the evening',
+  },
+  heroAlt: {
     src: src('photo-1522071820081-009f0129c71c', 1800),
     alt: 'A team of engineers working together on laptops around a shared table',
   },

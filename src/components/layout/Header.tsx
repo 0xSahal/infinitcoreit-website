@@ -83,9 +83,17 @@ export function Header() {
     <>
       <AnnouncementBar />
 
+      {/*
+        DESIGN RULE: every page opens on a dark band (the navy hero here, and a
+        navy PageHeader on inner pages once they exist). That is what lets the
+        un-condensed header be styled light-on-dark unconditionally instead of
+        sniffing the route. If a page is ever built with a light top section,
+        this state needs a variant rather than a one-off override.
+      */}
       <header
+        data-over-dark={condensed ? undefined : ''}
         className={cn(
-          'sticky top-0 z-60 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
+          'group/header sticky top-0 z-[40] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
           condensed
             ? 'border-b border-border bg-bg/80 shadow-[0_1px_0_var(--border)] backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70'
             : 'border-b border-transparent bg-transparent'
@@ -114,8 +122,10 @@ export function Header() {
               aria-label={`${siteConfig.name}, home`}
               onFocus={closeNow}
             >
-              {/* The same lockup the footer uses, just scaled. */}
+              {/* The same lockup the footer uses, just scaled. Forced to the
+                  reversed variant while the bar sits over the navy hero. */}
               <LogoFull
+                on={condensed ? 'theme' : 'dark'}
                 className={cn(
                   'transition-[height] duration-300 ease-out',
                   condensed ? 'h-12 lg:h-[4.25rem]' : 'h-15 lg:h-[5.25rem]'
@@ -137,7 +147,8 @@ export function Header() {
                           onMouseEnter={scheduleClose}
                           className={cn(
                             'inline-flex h-10 items-center rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
-                            active ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                            active ? 'text-accent' : 'text-text-secondary hover:text-text-primary',
+                            'group-data-[over-dark]/header:text-white/72 group-data-[over-dark]/header:hover:text-white'
                           )}
                         >
                           {item.label}
@@ -161,7 +172,9 @@ export function Header() {
                         onClick={() => (isOpen ? closeNow() : setOpenMenu(item.label))}
                         className={cn(
                           'inline-flex h-10 cursor-pointer items-center gap-1 rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
-                          isOpen ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                          isOpen ? 'text-accent' : 'text-text-secondary hover:text-text-primary',
+                          !isOpen &&
+                            'group-data-[over-dark]/header:text-white/72 group-data-[over-dark]/header:hover:text-white'
                         )}
                       >
                         {item.label}
@@ -180,7 +193,7 @@ export function Header() {
             </nav>
 
             <div className="ml-auto flex items-center gap-2.5 lg:ml-3">
-              <ThemeToggle className="hidden sm:inline-flex" />
+              <ThemeToggle className="hidden group-data-[over-dark]/header:border-white/25 group-data-[over-dark]/header:text-white/80 group-data-[over-dark]/header:hover:border-white group-data-[over-dark]/header:hover:text-white sm:inline-flex" />
               <CtaButton href={primaryCta.href} size="sm" className="hidden md:inline-flex">
                 {primaryCta.label}
               </CtaButton>
@@ -189,7 +202,7 @@ export function Header() {
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation"
                 aria-expanded={mobileOpen}
-                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent lg:hidden"
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border text-text-secondary transition-colors group-data-[over-dark]/header:border-white/25 group-data-[over-dark]/header:text-white/80 hover:border-accent hover:text-accent lg:hidden"
               >
                 <Menu className="h-[1.05rem] w-[1.05rem]" />
               </button>

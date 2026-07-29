@@ -23,22 +23,35 @@ import fullDark from '../../../public/images/logo-full-dark.png';
  * avoids a flash of the wrong lockup on first paint.
  */
 
+/**
+ * `on` forces a variant for surfaces whose background does not follow the
+ * theme. The navy hero and the splash are always dark, so on the light theme
+ * they would otherwise render the navy artwork onto navy and vanish.
+ */
+type Surface = 'theme' | 'dark';
+
 function ThemedLogoImage({
   light,
   dark,
   alt,
   className,
   priority,
+  on = 'theme',
 }: {
   light: typeof markLight;
   dark: typeof markDark;
   alt: string;
   className?: string;
   priority?: boolean;
+  on?: Surface;
 }) {
   // No `sizes` on purpose. These render at a fixed CSS size, so letting Next
   // emit a density-based srcset (1x/2x) keeps them sharp on HiDPI screens;
   // a width-based `sizes` would pin everyone to the 1x asset.
+  if (on === 'dark') {
+    return <Image src={dark} alt={alt} priority={priority} className={cn('w-auto', className)} />;
+  }
+
   return (
     <>
       <Image
@@ -59,7 +72,7 @@ function ThemedLogoImage({
 }
 
 /** The infinity mark on its own. */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className, on }: { className?: string; on?: Surface }) {
   return (
     <ThemedLogoImage
       light={markLight}
@@ -67,6 +80,7 @@ export function LogoMark({ className }: { className?: string }) {
       alt={`${siteConfig.name} mark`}
       className={cn('h-9', className)}
       priority
+      on={on}
     />
   );
 }
@@ -77,13 +91,14 @@ export function LogoMark({ className }: { className?: string }) {
  * CSS. Do not introduce a different lockup for a specific slot; keeping one
  * asset everywhere is deliberate.
  */
-export function LogoFull({ className }: { className?: string }) {
+export function LogoFull({ className, on }: { className?: string; on?: Surface }) {
   return (
     <ThemedLogoImage
       light={fullLight}
       dark={fullDark}
       alt={`${siteConfig.name} — ${siteConfig.tagline}`}
       className={cn('h-24', className)}
+      on={on}
     />
   );
 }

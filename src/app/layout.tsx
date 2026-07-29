@@ -1,20 +1,33 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Manrope } from 'next/font/google';
+import { Familjen_Grotesk, Public_Sans } from 'next/font/google';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { LenisProvider } from '@/components/providers/LenisProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { Splash, SplashScript } from '@/components/layout/Splash';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
-const display = Manrope({
+/*
+ * Familjen Grotesk (display) against Public Sans (body).
+ *
+ * A tight Swedish neo-grotesque with real character in the g/a/y, set against
+ * an open humanist workhorse: a genuine contrast axis rather than two sans
+ * faces of the same temperament. Public Sans is the US federal design system
+ * face, which is a real conceptual fit for a firm helping people navigate the
+ * US job market.
+ *
+ * Replaces Manrope + Inter. Inter is a training-data default and the two were
+ * too alike to read as a deliberate pairing.
+ */
+const display = Familjen_Grotesk({
   variable: '--font-display',
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
-const body = Inter({
+const body = Public_Sans({
   variable: '--font-body',
   subsets: ['latin'],
   display: 'swap',
@@ -71,7 +84,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} antialiased`}
     >
+      <head>
+        <SplashScript />
+      </head>
       <body className="flex min-h-dvh flex-col bg-bg">
+        {/* Overlay only. The page below renders fully from first paint, so
+            skipping the splash costs nothing and crawlers never see it. */}
+        <Splash />
         <ThemeProvider>
           <LenisProvider>
             <a
