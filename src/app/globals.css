@@ -181,22 +181,36 @@
 }
 
 /*
-  Splash: hidden before first paint when this session has already seen it, so
-  returning visitors never get a flash of overlay. The attribute is written by a
-  tiny inline script in <head> (see SplashScript), the same no-flash technique
-  next-themes uses for the colour theme.
+  Splash failsafe.
 
-  Note this only ever HIDES. The real page renders underneath the overlay from
-  first paint, so crawlers, screen readers and anyone who skips are unaffected.
+  The overlay is server-rendered so it is present from first paint on every
+  load, which means it must never be able to trap someone if the JavaScript
+  that normally retires it fails to run (blocked bundle, network drop, an
+  error during hydration). This animation runs purely in CSS and retires the
+  overlay a few seconds in regardless.
+
+  In the normal case React has already removed the node well before this
+  fires, so it never affects the real sequence. See also the <noscript> rule
+  in layout.tsx, which covers JS being disabled outright.
 */
-[data-splash='seen'] [data-splash-overlay] {
-  display: none !important;
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
-/* Reduced motion means no splash at all, not a shorter one. */
+[data-splash-overlay] {
+  animation: splash-failsafe 0.4s linear 4s forwards;
+}
+
+/* Reduced motion means no splash at all, not a shorter one. This covers the
+   pre-hydration frame, before the component can decide for itself. */
 @media (prefers-reduced-motion: reduce) {
   [data-splash-overlay] {
     display: none !important;
+    animation: none !important;
   }
 }
 

@@ -4,7 +4,7 @@ import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { LenisProvider } from '@/components/providers/LenisProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { Splash, SplashScript } from '@/components/layout/Splash';
+import { Splash } from '@/components/layout/Splash';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
@@ -85,7 +85,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${display.variable} ${body.variable} antialiased`}
     >
       <head>
-        <SplashScript />
+        {/* The splash is server-rendered so it is present from first paint.
+            With JS disabled nothing would ever retire it, so hide it outright.
+            (globals.css carries a separate CSS-only failsafe for the case where
+            JS is enabled but fails to run.) */}
+        <noscript>
+          <style>{`[data-splash-overlay]{display:none !important}`}</style>
+        </noscript>
       </head>
       <body className="flex min-h-dvh flex-col bg-bg">
         {/* Overlay only. The page below renders fully from first paint, so
