@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { AnimatePresence, useMotionValueEvent, useScroll } from 'motion/react';
 import { ChevronDown, Menu } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { mainNav, primaryCta } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-import { Logo } from '@/components/ui/Logo';
+import { LogoFull } from '@/components/ui/Logo';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { AnnouncementBar } from './AnnouncementBar';
@@ -96,10 +96,17 @@ export function Header() {
           className="relative mx-auto flex max-w-content items-center gap-6 px-5 sm:px-8 lg:px-12"
           onMouseLeave={scheduleClose}
         >
-          <motion.div
-            animate={{ height: condensed ? 68 : 84 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-1 items-center gap-6"
+          {/*
+            Height is driven by CSS rather than a motion `animate`, because the
+            bar needs to be shorter on phones and motion cannot express a
+            responsive target. The stacked lockup needs real height to stay
+            readable, so the header is taller than a wordmark-only header would be.
+          */}
+          <div
+            className={cn(
+              'flex flex-1 items-center gap-6 transition-[height] duration-300 ease-out',
+              condensed ? 'h-[4.5rem] lg:h-[5.5rem]' : 'h-[5.5rem] lg:h-28'
+            )}
           >
             <Link
               href="/"
@@ -107,7 +114,13 @@ export function Header() {
               aria-label={`${siteConfig.name}, home`}
               onFocus={closeNow}
             >
-              <Logo markClassName={condensed ? 'h-7' : 'h-8'} />
+              {/* The same lockup the footer uses, just scaled. */}
+              <LogoFull
+                className={cn(
+                  'transition-[height] duration-300 ease-out',
+                  condensed ? 'h-12 lg:h-[4.25rem]' : 'h-15 lg:h-[5.25rem]'
+                )}
+              />
             </Link>
 
             {/* Desktop nav */}
@@ -181,7 +194,7 @@ export function Header() {
                 <Menu className="h-[1.05rem] w-[1.05rem]" />
               </button>
             </div>
-          </motion.div>
+          </div>
 
           <AnimatePresence>
             {mainNav.map((item) =>

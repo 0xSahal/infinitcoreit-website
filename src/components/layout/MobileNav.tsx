@@ -6,7 +6,7 @@ import { ChevronDown, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { mainNav, primaryCta } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-import { Logo } from '@/components/ui/Logo';
+import { LogoFull } from '@/components/ui/Logo';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
@@ -84,7 +84,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             className="absolute inset-y-0 right-0 flex w-[min(24rem,92vw)] flex-col bg-bg shadow-lift"
           >
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <Logo />
+              <LogoFull className="h-[3.25rem]" />
               <button
                 type="button"
                 onClick={onClose}

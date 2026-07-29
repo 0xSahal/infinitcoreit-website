@@ -6,7 +6,6 @@
  */
 export const siteConfig = {
   name: 'INFINITCORE IT',
-  nameParts: { primary: 'INFINIT', accent: 'CORE IT' },
   tagline: 'Consulting Beyond Limits.',
   shortDescription:
     'IT staffing, consulting and training. We place international talent in US and Canadian tech roles, and build the teams and software that growing companies need.',

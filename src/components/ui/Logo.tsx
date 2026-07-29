@@ -72,39 +72,11 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Horizontal lockup for the header: the real mark beside the name set in the
- * site face, following the logo's own colour split.
+ * The complete stacked lockup exactly as supplied. This is the canonical logo
+ * and is used in every location (header, mobile drawer, footer), scaled with
+ * CSS. Do not introduce a different lockup for a specific slot; keeping one
+ * asset everywhere is deliberate.
  */
-export function Logo({
-  className,
-  markClassName,
-  showTagline = false,
-}: {
-  className?: string;
-  markClassName?: string;
-  showTagline?: boolean;
-}) {
-  const { nameParts, tagline } = siteConfig;
-
-  return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <LogoMark className={cn('h-8', markClassName)} />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[0.95rem] font-extrabold tracking-[0.14em] whitespace-nowrap">
-          <span className="text-text-primary">{nameParts.primary}</span>
-          <span className="text-accent">{nameParts.accent}</span>
-        </span>
-        {showTagline && (
-          <span className="mt-1.5 text-[0.5rem] font-medium tracking-[0.22em] text-text-muted uppercase">
-            {tagline}
-          </span>
-        )}
-      </span>
-    </span>
-  );
-}
-
-/** The complete stacked lockup exactly as supplied. Used where it has room. */
 export function LogoFull({ className }: { className?: string }) {
   return (
     <ThemedLogoImage
