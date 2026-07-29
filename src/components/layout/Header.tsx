@@ -1,0 +1,206 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { ChevronDown, Menu } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { mainNav, primaryCta } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
+import { Logo } from '@/components/ui/Logo';
+import { CtaButton } from '@/components/ui/CtaButton';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { AnnouncementBar } from './AnnouncementBar';
+import { MegaMenu } from './MegaMenu';
+import { MobileNav } from './MobileNav';
+import { cn } from '@/lib/utils';
+
+/** Delay before a hovered menu opens/closes, so passing the cursor over the
+ *  nav on the way somewhere else does not flash panels open. */
+const HOVER_INTENT_MS = 90;
+const CLOSE_INTENT_MS = 160;
+
+export function Header() {
+  const [condensed, setCondensed] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (latest) => setCondensed(latest > 24));
+
+  const clearTimer = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const scheduleOpen = useCallback((label: string) => {
+    clearTimer();
+    timerRef.current = window.setTimeout(() => setOpenMenu(label), HOVER_INTENT_MS);
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    clearTimer();
+    timerRef.current = window.setTimeout(() => setOpenMenu(null), CLOSE_INTENT_MS);
+  }, []);
+
+  const closeNow = useCallback(() => {
+    clearTimer();
+    setOpenMenu(null);
+  }, []);
+
+  // Nothing closes menus on route change here on purpose: every link inside a
+  // mega menu calls onNavigate and every mobile link calls onClose, so the
+  // panels are already shut by the time navigation happens. An effect watching
+  // `pathname` would just be a second, redundant setState.
+
+  // Escape closes the open mega menu; clicking outside the nav does too.
+  useEffect(() => {
+    if (!openMenu) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeNow();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) closeNow();
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [openMenu, closeNow]);
+
+  useEffect(() => clearTimer, []);
+
+  return (
+    <>
+      <AnnouncementBar />
+
+      <header
+        className={cn(
+          'sticky top-0 z-60 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
+          condensed
+            ? 'border-b border-border bg-bg/80 shadow-[0_1px_0_var(--border)] backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70'
+            : 'border-b border-transparent bg-transparent'
+        )}
+      >
+        <div
+          ref={navRef}
+          className="relative mx-auto flex max-w-content items-center gap-6 px-5 sm:px-8 lg:px-12"
+          onMouseLeave={scheduleClose}
+        >
+          <motion.div
+            animate={{ height: condensed ? 68 : 84 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-1 items-center gap-6"
+          >
+            <Link
+              href="/"
+              className="shrink-0 rounded-md"
+              aria-label={`${siteConfig.name}, home`}
+              onFocus={closeNow}
+            >
+              <Logo markClassName={condensed ? 'h-7' : 'h-8'} />
+            </Link>
+
+            {/* Desktop nav */}
+            <nav className="ml-auto hidden items-center lg:flex" aria-label="Main">
+              <ul className="flex items-center">
+                {mainNav.map((item) => {
+                  if (!item.groups) {
+                    const active = pathname === item.href;
+                    return (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          onFocus={closeNow}
+                          onMouseEnter={scheduleClose}
+                          className={cn(
+                            'inline-flex h-10 items-center rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
+                            active ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  }
+
+                  const isOpen = openMenu === item.label;
+                  const menuId = `megamenu-${item.label.replace(/\s+/g, '-').toLowerCase()}`;
+
+                  return (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? menuId : undefined}
+                        aria-haspopup="true"
+                        onMouseEnter={() => scheduleOpen(item.label)}
+                        onFocus={() => setOpenMenu(item.label)}
+                        onClick={() => (isOpen ? closeNow() : setOpenMenu(item.label))}
+                        className={cn(
+                          'inline-flex h-10 cursor-pointer items-center gap-1 rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
+                          isOpen ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                        )}
+                      >
+                        {item.label}
+                        <ChevronDown
+                          className={cn(
+                            'h-3.5 w-3.5 transition-transform duration-200',
+                            isOpen && 'rotate-180'
+                          )}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="ml-auto flex items-center gap-2.5 lg:ml-3">
+              <ThemeToggle className="hidden sm:inline-flex" />
+              <CtaButton href={primaryCta.href} size="sm" className="hidden md:inline-flex">
+                {primaryCta.label}
+              </CtaButton>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation"
+                aria-expanded={mobileOpen}
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent lg:hidden"
+              >
+                <Menu className="h-[1.05rem] w-[1.05rem]" />
+              </button>
+            </div>
+          </motion.div>
+
+          <AnimatePresence>
+            {mainNav.map((item) =>
+              item.groups && openMenu === item.label ? (
+                <div key={item.label} onMouseEnter={clearTimer}>
+                  <MegaMenu
+                    id={`megamenu-${item.label.replace(/\s+/g, '-').toLowerCase()}`}
+                    groups={item.groups}
+                    columns={item.columns}
+                    onNavigate={closeNow}
+                  />
+                </div>
+              ) : null
+            )}
+          </AnimatePresence>
+        </div>
+      </header>
+
+      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
+    </>
+  );
+}

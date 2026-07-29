@@ -1,26 +1,226 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Dark mode is driven by next-themes writing `data-theme` onto <html>.
+  NOTE: never add a universal `* { margin:0; padding:0 }` reset here. Tailwind v4
+  keeps utilities inside @layer, so an unlayered universal rule outranks every
+  spacing utility site-wide. Preflight already handles resets.
+*/
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ── Light ─────────────────────────────────────────────────────────── */
+:root,
+[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-secondary: #f5f7fb;
+  --surface: #ffffff;
+  --surface-raised: #f9fbff;
+
+  --text-primary: #0b1533; /* logo navy */
+  --text-secondary: #4a5573;
+  /* Muted is still used at 12–13px, so it has to clear AA (4.5:1) on white,
+     bg-secondary and surface-raised alike. Measured: 5.10 / 4.76 / 4.92. */
+  --text-muted: #636e88;
+
+  --accent: #0b5cff; /* logo blue */
+  --accent-strong: #0044d6;
+  --accent-soft: #e8f0ff;
+  --accent-glow: rgb(11 92 255 / 0.14);
+
+  --on-accent: #ffffff;
+  --on-navy: #eaeffa;
+
+  --border: #e2e8f5;
+  --border-strong: #cdd7ec;
+
+  --navy: #0b1533;
+  --navy-deep: #070c1c;
+
+  --ring: var(--accent);
+  --shadow-card: 0 1px 2px rgb(11 21 51 / 0.04), 0 8px 24px rgb(11 21 51 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(11 21 51 / 0.06), 0 18px 44px rgb(11 21 51 / 0.1);
 }
 
+/* ── Dark ──────────────────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --bg: #070c1c;
+  --bg-secondary: #0d1428;
+  --surface: #0d1428;
+  --surface-raised: #121b34;
+
+  --text-primary: #eaeffa;
+  --text-secondary: #9aa6c4;
+  /* Measured on bg / bg-secondary / surface-raised: 5.72 / 5.37 / 5.01. */
+  --text-muted: #7d8bad;
+
+  --accent: #3b82ff; /* lifted for contrast on navy */
+  --accent-strong: #6aa0ff;
+  --accent-soft: #0f1e42;
+  --accent-glow: rgb(59 130 255 / 0.22);
+
+  --on-accent: #04091a;
+  --on-navy: #eaeffa;
+
+  --border: #1b2542;
+  --border-strong: #2a3760;
+
+  --navy: #0b1533;
+  --navy-deep: #04091a;
+
+  --ring: var(--accent);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.36);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 18px 44px rgb(0 0 0 / 0.5);
+}
+
+/* ── Token mapping ─────────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-on-navy: var(--on-navy);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-input: 0.625rem;
+  --radius-pill: 999px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+
+  --spacing-content: 78rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base ──────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis drives scrolling itself; native smooth scroll fights it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Keep the sticky header from covering anchored sections. */
+  [id] {
+    scroll-margin-top: 6rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-gradient-accent {
+    background: linear-gradient(
+      100deg,
+      var(--text-primary) 0%,
+      var(--text-primary) 40%,
+      var(--accent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline grid used behind dark bands. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
