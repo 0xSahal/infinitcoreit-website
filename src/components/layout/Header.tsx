@@ -89,6 +89,14 @@ export function Header() {
         un-condensed header be styled light-on-dark unconditionally instead of
         sniffing the route. If a page is ever built with a light top section,
         this state needs a variant rather than a one-off override.
+
+        The un-condensed state paints navy rather than going transparent. The
+        header is `sticky`, so it occupies layout space instead of overlaying
+        the hero; transparent therefore revealed the BODY background, which is
+        white on the light theme, and the light-on-dark nav text vanished into
+        it. Dark theme only looked right because its body colour happens to sit
+        a shade off the hero navy. Painting navy makes the announcement bar,
+        the header and the hero one continuous dark block in both themes.
       */}
       <header
         data-over-dark={condensed ? undefined : ''}
@@ -96,7 +104,7 @@ export function Header() {
           'group/header sticky top-0 z-[40] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
           condensed
             ? 'border-b border-border bg-bg/80 shadow-[0_1px_0_var(--border)] backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70'
-            : 'border-b border-transparent bg-transparent'
+            : 'border-b border-transparent bg-navy-deep'
         )}
       >
         <div

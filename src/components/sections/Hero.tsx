@@ -77,13 +77,20 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          // Lifted, not darkened. The frame has to be legible: its job is to
+          // say what the business does. Slight desaturation only, so a warm
+          // room sits inside the navy instead of fighting it.
+          className="object-cover object-center brightness-[1.12] saturate-[0.85]"
         />
-        {/* Graded to navy so the photo sits inside the brand rather than
-            under it. Left stays near-solid so the headline never depends on
-            the image for legibility. */}
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--navy-deep)_0%,var(--navy-deep)_38%,rgb(7_12_28/0.82)_62%,rgb(7_12_28/0.62)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(7_12_28/0.55)_0%,transparent_28%,transparent_55%,var(--navy-deep)_100%)]" />
+        {/*
+          The grade resolves a real conflict: the headline needs a dark bed,
+          the photograph needs light to be readable at all. So the scrim is
+          heavy across the text column on the left and falls away sharply to
+          the right, where the people and the code sit. Tuned against measured
+          pixel brightness, not by eye; see scripts/hero-proof.mjs.
+        */}
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(7_12_28/0.98)_0%,rgb(7_12_28/0.95)_34%,rgb(7_12_28/0.72)_56%,rgb(7_12_28/0.32)_78%,rgb(7_12_28/0.12)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(7_12_28/0.5)_0%,rgb(7_12_28/0.06)_22%,rgb(7_12_28/0.08)_62%,rgb(7_12_28/0.97)_100%)]" />
       </div>
 
       {/* Hairline field: the precision cue, doing the work the glowing orbs
@@ -100,7 +107,9 @@ export function Hero() {
 
       {/* ── Statement ──────────────────────────────────────────────── */}
       <Container className="relative flex flex-1 flex-col justify-center pt-16 pb-14 md:pt-24 lg:pb-20">
-        <h1 className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+        {/* Capped smaller than the first pass so the longest line stays inside
+            the scrimmed left column instead of running across the laptops. */}
+        <h1 className="max-w-[16ch] font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.0] font-medium tracking-[-0.032em] text-white">
           {headline.map((text, i) => (
             <span key={text} className="block overflow-hidden pb-[0.08em]">
               <motion.span className="block" {...line(i)}>
