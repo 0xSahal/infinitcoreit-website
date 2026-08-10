@@ -6,9 +6,10 @@
  * next.config.ts). They can be pulled into /public/images later for CDN
  * independence and a tighter CSP without touching any component.
  */
-const UNSPLASH = 'https://images.unsplash.com';
+const UNSPLASH = "https://images.unsplash.com";
 
-const src = (id: string, w = 1600, q = 78) => `${UNSPLASH}/${id}?w=${w}&q=${q}&auto=format&fit=crop`;
+const src = (id: string, w = 1600, q = 78) =>
+  `${UNSPLASH}/${id}?w=${w}&q=${q}&auto=format&fit=crop`;
 
 /*
  * Hero photography notes, recorded so rejected options do not creep back.
@@ -28,28 +29,76 @@ const src = (id: string, w = 1600, q = 78) => `${UNSPLASH}/${id}?w=${w}&q=${q}&a
  */
 export const images = {
   hero: {
-    src: src('photo-1522071820081-009f0129c71c', 2000),
-    alt: 'Software engineers working together around a shared table, code open on their laptop screens',
+    src: src("photo-1522071820081-009f0129c71c", 2000),
+    alt: "Software engineers working together around a shared table, code open on their laptop screens",
   },
   candidates: {
-    src: src('photo-1543269865-cbf427effbad', 1200),
-    alt: 'Four colleagues talking and laughing over coffee and a tablet',
+    src: src("photo-1543269865-cbf427effbad", 1200),
+    alt: "Four colleagues talking and laughing over coffee and a tablet",
   },
   employers: {
-    src: src('photo-1552664730-d307ca884978', 1200),
-    alt: 'A person presenting at a wall of sticky notes to a seated team',
+    src: src("photo-1552664730-d307ca884978", 1200),
+    alt: "A person presenting at a wall of sticky notes to a seated team",
   },
   training: {
-    src: src('photo-1531482615713-2afd69097998', 1200),
-    alt: 'Two developers reviewing code together on a laptop screen',
+    src: src("photo-1531482615713-2afd69097998", 1200),
+    alt: "Two developers reviewing code together on a laptop screen",
   },
   workspace: {
-    src: src('photo-1521737604893-d14cc237f11d', 1400),
-    alt: 'A collaborative workspace with people working at a long table',
+    src: src("photo-1521737604893-d14cc237f11d", 1400),
+    alt: "A collaborative workspace with people working at a long table",
   },
   office: {
-    src: src('photo-1497366754035-f200968a6e72', 1400),
-    alt: 'A quiet modern office corridor lined with glass meeting rooms',
+    src: src("photo-1497366754035-f200968a6e72", 1400),
+    alt: "A quiet modern office corridor lined with glass meeting rooms",
+  },
+  about: {
+    src: src("photo-1522071820081-009f0129c71c", 1600),
+    alt: "A diverse engineering team collaborating around laptops",
+  },
+  contact: {
+    src: src("photo-1497366216548-37526070297c", 1600),
+    alt: "Bright modern office interior with desks and natural light",
+  },
+  career: {
+    src: src("photo-1600880292089-90a7e086ee0c", 1600),
+    alt: "Two professionals reviewing notes together at a desk",
+  },
+  webinar: {
+    src: src("photo-1596524430615-b46475ddff6e", 1600),
+    alt: "Person speaking on a video call with headphones and a laptop",
+  },
+  blog: {
+    src: src("photo-1454165804606-c3d57bc86b40", 1600),
+    alt: "Hands typing on a laptop next to a notebook and coffee",
+  },
+  staffing: {
+    src: src("photo-1600880292203-757bb62b4baf", 1600),
+    alt: "Team members collaborating in a bright office",
+  },
+  software: {
+    src: src("photo-1461749280684-dccba630e2f6", 1600),
+    alt: "Close-up of code on a monitor during development",
+  },
+  qa: {
+    src: src("photo-1516321318423-f06f85e504b3", 1600),
+    alt: "Laptop open on a desk with diagrams and notes nearby",
+  },
+  cloud: {
+    src: src("photo-1451187580459-43490279c0fa", 1600),
+    alt: "Abstract digital network over a dark globe",
+  },
+  mobile: {
+    src: src("photo-1512941937669-90a1b58e7e9c", 1600),
+    alt: "Hands holding a smartphone with an app interface visible",
+  },
+  data: {
+    src: src("photo-1551288049-bebda4e38f71", 1600),
+    alt: "Analytics dashboards and charts on a widescreen display",
+  },
+  referral: {
+    src: src("photo-1529156069898-49953e39b3ac", 1600),
+    alt: "Friends talking together outdoors in natural light",
   },
 } as const;
 

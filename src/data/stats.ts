@@ -6,7 +6,7 @@ export type Stat = {
 };
 
 /**
- * Client-confirmed figures. Single source of truth — edit here and every
+ * Client-confirmed figures. Single source of truth, edit here and every
  * surface updates.
  */
 export const stats: Stat[] = [
@@ -26,7 +26,7 @@ export const stats: Stat[] = [
     value: 200,
     suffix: '+',
     label: 'Placements achieved',
-    detail: 'Candidates in full-time US and Canadian roles.',
+    detail: 'Candidates placed into full-time India tech roles.',
   },
   {
     value: 400,

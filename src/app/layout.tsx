@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { Familjen_Grotesk, Public_Sans } from 'next/font/google';
+import { draftMode } from 'next/headers';
+import { VisualEditing } from 'next-sanity/visual-editing';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { LenisProvider } from '@/components/providers/LenisProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Splash } from '@/components/layout/Splash';
+import { DisableDraftMode } from '@/components/sanity/DisableDraftMode';
+import { SanityLive } from '@/sanity/lib/live';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
@@ -21,7 +25,7 @@ import './globals.css';
  * too alike to read as a deliberate pairing.
  */
 const display = Familjen_Grotesk({
-  variable: '--font-display',
+  variable: '--font-display-family',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
@@ -45,9 +49,9 @@ export const metadata: Metadata = {
     'IT recruitment',
     'USA IT staffing',
     'Canada IT staffing',
-    'OPT jobs',
-    'STEM OPT',
-    'H1B jobs',
+    'India IT jobs',
+    'IT placement India',
+    'IT recruitment India',
     'talent acquisition',
     'software development services',
     'QA testing services',
@@ -77,7 +81,9 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const isDraftMode = (await draftMode()).isEnabled;
+
   return (
     <html
       lang="en"
@@ -112,6 +118,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Footer />
           </LenisProvider>
         </ThemeProvider>
+        <SanityLive />
+        {isDraftMode ? (
+          <>
+            <VisualEditing />
+            <DisableDraftMode />
+          </>
+        ) : null}
       </body>
     </html>
   );

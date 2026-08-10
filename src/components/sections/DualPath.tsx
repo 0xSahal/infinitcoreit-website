@@ -10,7 +10,7 @@ const paths = [
     id: 'candidates',
     eyebrow: 'For job seekers',
     title: 'You need the interview, not another rejection email',
-    body: 'Built for candidates on OPT, STEM OPT and H1B who are competing against the clock and a stack of local applicants.',
+    body: 'Built for job seekers in India who need quality interviews, not another stack of unanswered applications.',
     points: [
       'ATS-optimized resume rebuilt from scratch',
       'Your profile marketed to companies actively hiring',

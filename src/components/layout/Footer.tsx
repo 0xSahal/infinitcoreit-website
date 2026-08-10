@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { footerNav } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { Container } from '@/components/ui/Container';
 import { LogoFull } from '@/components/ui/Logo';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 
 const columns = [
   { title: 'Company', links: footerNav.company },
@@ -24,30 +25,11 @@ export function Footer() {
           <div className="max-w-md">
             <h2 className="font-display text-xl font-bold">Hiring news worth reading</h2>
             <p className="mt-1.5 text-[0.9375rem] text-text-secondary">
-              Occasional notes on the US and Canadian tech market, visa timelines, and what is
+              Occasional notes on the US and Canadian tech market, India hiring, and what is
               actually getting people hired.
             </p>
           </div>
-          {/* TODO(phase 2): wire to a real list provider. UI only for now. */}
-          <form className="flex w-full max-w-md gap-2.5" aria-label="Newsletter signup">
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              name="email"
-              placeholder="you@company.com"
-              className="h-11 min-w-0 flex-1 rounded-input border border-border bg-surface px-4 text-[0.9375rem] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-input bg-text-primary px-5 text-[0.9375rem] font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              Subscribe
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </form>
+          <NewsletterSignup />
         </div>
 
         {/* Columns */}
@@ -59,21 +41,25 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-text-secondary">
               {siteConfig.shortDescription}
             </p>
-            <ul className="mt-6 flex gap-2.5">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <SocialIcon name={social.icon} className="h-[0.9rem] w-[0.9rem]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {socials.some((social) => social.href && social.href !== '#') ? (
+              <ul className="mt-6 flex gap-2.5">
+                {socials
+                  .filter((social) => social.href && social.href !== '#')
+                  .map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent"
+                      >
+                        <SocialIcon name={social.icon} className="h-[0.9rem] w-[0.9rem]" />
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            ) : null}
           </div>
 
           {columns.map((column) => (
@@ -129,8 +115,12 @@ export function Footer() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <address className="text-[0.875rem] not-italic text-text-secondary">
                   {contact.address.line1}
-                  <br />
-                  {contact.address.line2}
+                  {contact.address.line2 ? (
+                    <>
+                      <br />
+                      {contact.address.line2}
+                    </>
+                  ) : null}
                 </address>
               </li>
             </ul>

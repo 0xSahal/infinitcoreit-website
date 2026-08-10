@@ -8,18 +8,18 @@ export const siteConfig = {
   name: 'INFINITCORE IT',
   tagline: 'Consulting Beyond Limits.',
   shortDescription:
-    'IT staffing, consulting and training. We place international talent in US and Canadian tech roles, and build the teams and software that growing companies need.',
+    'IT staffing, consulting and training. We place talent into India tech roles, staff teams across the US and Canada, and build the software growing companies need.',
   url: 'https://infinitcoreit.com', // TODO(client): confirm production domain
 
   contact: {
     email: 'info@infinitcoreit.com', // PLACEHOLDER
     emailLabel: 'General enquiries',
-    phone: '+1 000-000-0000', // PLACEHOLDER
-    phoneLabel: 'Toll free',
+    phone: '+91 98985 32007',
+    phoneLabel: 'Mobile',
     address: {
-      line1: 'Address line 1', // PLACEHOLDER
-      line2: 'City, State ZIP, USA', // PLACEHOLDER
-      mapUrl: '', // PLACEHOLDER — Google Maps share link
+      line1: 'India',
+      line2: '',
+      mapUrl: '', // PLACEHOLDER, Google Maps share link
     },
   },
 
@@ -32,10 +32,10 @@ export const siteConfig = {
 
   /**
    * Slim bar above the header. Set `text` to an empty string to remove the bar
-   * entirely — no other change needed.
+   * entirely, no other change needed.
    */
   announcement: {
-    text: 'Now accepting candidates for the Spring placement cohort.',
+    text: '',
     linkLabel: 'Check eligibility',
     linkHref: '/contact',
   },

@@ -12,8 +12,13 @@ const fieldBase =
   'h-12 w-full rounded-input border bg-surface px-4 text-[0.9375rem] text-text-primary ' +
   'placeholder:text-text-muted transition-colors duration-200 focus:outline-none';
 
-export function ContactForm() {
+export function ContactForm({
+  defaultAudience,
+}: {
+  defaultAudience?: ContactValues['audience'];
+} = {}) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
   const {
@@ -23,17 +28,33 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: '', email: '', phone: '', message: '', website: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      message: '',
+      website: '',
+      ...(defaultAudience ? { audience: defaultAudience } : {}),
+    },
   });
 
   const onSubmit = async (values: ContactValues) => {
-    // TODO(phase 2): POST to /api/contact once the route, MongoDB persistence
-    // and Resend delivery land alongside the /contact page. Validation and the
-    // full success/error UI are already real; only the transport is stubbed.
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    console.info('[contact] submission captured (not yet sent):', values);
-    setSubmitted(true);
-    reset();
+    setSubmitError(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error ?? 'Something went wrong. Please try again.');
+      }
+      setSubmitted(true);
+      reset();
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    }
   };
 
   if (submitted) {
@@ -49,8 +70,8 @@ export function ContactForm() {
         </span>
         <h3 className="mt-6 font-display text-[1.375rem] font-bold">Thanks, that came through</h3>
         <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-text-secondary">
-          We read every brief ourselves. Expect a reply within one business day, from a person
-          rather than an autoresponder.
+          A confirmation is on its way to your inbox. We read every brief ourselves and will
+          reply within one business day.
         </p>
         <button
           type="button"
@@ -67,10 +88,10 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-card border border-border bg-surface p-6 sm:p-8"
+      className="relative rounded-card border border-border bg-surface p-6 sm:p-8"
     >
-      {/* Honeypot — hidden from people, irresistible to bots */}
-      <div aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
+      {/* Honeypot, hidden from people, irresistible to bots */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="website">Website</label>
         <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
       </div>
@@ -105,7 +126,7 @@ export function ContactForm() {
             id="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+1 555 000 0000"
+            placeholder="+91 98985 32007"
             aria-invalid={!!errors.phone}
             className={cn(fieldBase, errors.phone ? 'border-red-500' : 'border-border focus:border-accent')}
             {...register('phone')}
@@ -120,7 +141,8 @@ export function ContactForm() {
             className={cn(
               fieldBase,
               'cursor-pointer appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10',
-              errors.audience ? 'border-red-500' : 'border-border focus:border-accent'
+              'dark:[color-scheme:dark]',
+              errors.audience ? 'border-red-500' : 'border-border focus:border-accent',
             )}
             style={{
               backgroundImage:
@@ -128,11 +150,15 @@ export function ContactForm() {
             }}
             {...register('audience')}
           >
-            <option value="" disabled>
+            <option value="" disabled className="bg-surface text-text-muted">
               Select one
             </option>
             {audienceOptions.map((option) => (
-              <option key={option.value} value={option.value}>
+              <option
+                key={option.value}
+                value={option.value}
+                className="bg-surface text-text-primary"
+              >
                 {option.label}
               </option>
             ))}
@@ -156,6 +182,12 @@ export function ContactForm() {
           </Field>
         </div>
       </div>
+
+      {submitError && (
+        <p role="alert" className="mt-5 text-[0.875rem] text-red-500">
+          {submitError}
+        </p>
+      )}
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button

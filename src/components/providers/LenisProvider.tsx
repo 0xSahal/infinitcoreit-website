@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 /**
  * Smooth scroll. Deliberately skipped when the visitor has asked for reduced
- * motion — hijacking scroll is exactly what that preference is about.
+ * motion, hijacking scroll is exactly what that preference is about.
  */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {

@@ -8,11 +8,10 @@ brand
 
 Two audiences with opposite anxieties, arriving on the same page.
 
-**International candidates** on OPT, STEM OPT or H1B in the US. They are on a clock, competing
-against local applicants, and have usually been burned already: by resume mills, by agencies that
-promised interviews and delivered application counts, by scams using stolen company branding. They
-arrive skeptical and time-poor, often on a phone, often late at night. The job to be done: *get me
-in front of someone who can actually hire me, before my window closes.*
+**Job seekers in India** competing for quality tech interviews. They have usually been burned
+already: by resume mills, by agencies that promised interviews and delivered application counts,
+by scams using stolen company branding. They arrive skeptical and time-poor, often on a phone,
+often late at night. The job to be done: *get me in front of someone who can actually hire me.*
 
 **Hiring companies and founders** in the US and Canada who need engineers, testers or cloud people
 and do not want to wade through fifty unscreened resumes. They arrive comparing vendors. The job to
@@ -72,7 +71,7 @@ generic-agency filler. Where a competitor writes "leveraging synergies", we writ
 2. **Two doors, one building.** Every major surface must let a candidate and an employer each find
    their path in seconds, without either being demoted to a footnote. When a layout decision forces
    a choice between them, split the surface rather than pick a winner.
-3. **Specific beats loud.** Confidence comes from naming the actual thing: the visa class, the city,
+3. **Specific beats loud.** Confidence comes from naming the actual thing: the city, the stack,
    the role, the timeline. Superlatives are a substitute for specifics and read as weakness.
 4. **Precision is the craft signal.** Optical alignment, measured contrast, motion with intent.
    Visitors cannot audit our recruiting; they will judge our rigour by the only artefact in front of

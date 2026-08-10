@@ -64,8 +64,12 @@ export function FinalCta() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               <dd className="text-[0.9375rem] text-text-secondary">
                 {contact.address.line1}
-                <br />
-                {contact.address.line2}
+                {contact.address.line2 ? (
+                  <>
+                    <br />
+                    {contact.address.line2}
+                  </>
+                ) : null}
               </dd>
             </div>
           </dl>

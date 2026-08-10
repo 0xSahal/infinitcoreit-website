@@ -16,6 +16,9 @@ const EASE = [0.16, 1, 0.3, 1] as const; // ease-out-expo
  * it, which reads as a glitch. So `open` starts true on both server and client
  * and the overlay is present in the initial HTML.
  *
+ * The splash is always light (`data-theme="light"` + light lockup), independent
+ * of the user's theme preference.
+ *
  * Two consequences are handled deliberately:
  *   - The real page still renders underneath from first paint, so crawlers and
  *     assistive tech are unaffected. The overlay is decoration with
@@ -33,8 +36,6 @@ export function Splash() {
 
     const timer = window.setTimeout(() => setOpen(false), HOLD_MS);
 
-    // Any intent to interact skips it. Scroll listeners are passive so they
-    // never block the gesture.
     const skip = () => {
       window.clearTimeout(timer);
       setOpen(false);
@@ -57,8 +58,6 @@ export function Splash() {
     };
   }, [open, reduced]);
 
-  // Reduced motion means no splash at all, not a shorter one. globals.css also
-  // hides it via media query, which covers the pre-hydration frame.
   if (reduced) return null;
 
   return (
@@ -66,60 +65,49 @@ export function Splash() {
       {open && (
         <motion.div
           data-splash-overlay=""
-          // Decoration over the top of the real page, which is already rendered
-          // and readable to assistive tech underneath.
+          data-theme="light"
           aria-hidden="true"
           initial={false}
           exit={{
             clipPath: 'inset(0% 0% 100% 0%)',
             transition: { duration: 0.78, ease: EASE },
           }}
-          className="fixed inset-0 z-[90] overflow-hidden bg-navy-deep"
+          className="fixed inset-0 z-[90] overflow-hidden bg-bg text-text-primary"
         >
-          {/* Same hairline field as the hero, so the hand-off reads as one
-              continuous surface rather than two screens. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.055]"
+            className="pointer-events-none absolute inset-0 opacity-[0.045]"
             style={{
               backgroundImage:
-                'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+                'linear-gradient(to right, var(--text-primary) 1px, transparent 1px), linear-gradient(to bottom, var(--text-primary) 1px, transparent 1px)',
               backgroundSize: '72px 72px',
             }}
           />
 
-          {/* Depth behind the lockup, in the brand blue. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
             style={{
-              background: 'radial-gradient(circle, rgb(59 130 255 / 0.16), transparent 68%)',
+              background: 'radial-gradient(circle, var(--accent-glow), transparent 68%)',
             }}
           />
 
-          {/* Inset frame: four rules drawing out from their centres. */}
           <FrameRule className="top-6 right-6 left-6 h-px sm:top-9 sm:right-9 sm:left-9" axis="x" delay={0.04} />
           <FrameRule className="right-6 bottom-6 left-6 h-px sm:right-9 sm:bottom-9 sm:left-9" axis="x" delay={0.04} />
           <FrameRule className="top-6 bottom-6 left-6 w-px sm:top-9 sm:bottom-9 sm:left-9" axis="y" delay={0.12} />
           <FrameRule className="top-6 right-6 bottom-6 w-px sm:top-9 sm:right-9 sm:bottom-9" axis="y" delay={0.12} />
 
-          {/* Content, lifting away as the panel wipes up. */}
           <motion.div
             exit={{ y: -26, opacity: 0, transition: { duration: 0.5, ease: EASE } }}
             className="absolute inset-0 flex flex-col items-center justify-center px-8"
           >
-            {/*
-              The lockup is revealed by a clip wipe rather than a fade, then a
-              single specular sweep passes across it. The artwork is already a
-              metal-like gradient, so a travelling highlight suits it.
-            */}
             <div className="relative overflow-hidden">
               <motion.div
                 initial={{ clipPath: 'inset(100% 0% 0% 0%)', y: 18 }}
                 animate={{ clipPath: 'inset(0% 0% 0% 0%)', y: 0 }}
                 transition={{ duration: 0.95, delay: 0.06, ease: EASE }}
               >
-                <LogoFull on="dark" className="h-24 sm:h-32 lg:h-36" />
+                <LogoFull on="light" className="h-24 sm:h-32 lg:h-36" />
               </motion.div>
 
               <motion.span
@@ -127,16 +115,15 @@ export function Splash() {
                 initial={{ x: '-140%' }}
                 animate={{ x: '140%' }}
                 transition={{ duration: 1.1, delay: 0.38, ease: [0.4, 0, 0.2, 1] }}
-                className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-18deg] mix-blend-screen"
+                className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-18deg]"
                 style={{
                   background:
-                    'linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent)',
+                    'linear-gradient(90deg, transparent, var(--accent-glow), transparent)',
                 }}
               />
             </div>
 
-            {/* Progress rule, filling across the hold. */}
-            <div className="relative mt-10 h-px w-44 overflow-hidden bg-white/12 sm:w-56">
+            <div className="relative mt-10 h-px w-44 overflow-hidden bg-border sm:w-56">
               <motion.span
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
@@ -146,14 +133,12 @@ export function Splash() {
             </div>
           </motion.div>
 
-          {/* The affordance is wired to pointer, key, wheel and touch. It now
-              matters more, because this runs on every load. */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, delay: 0.5, ease: EASE }}
             exit={{ opacity: 0, transition: { duration: 0.25 } }}
-            className="absolute inset-x-0 bottom-12 text-center text-[0.6875rem] tracking-[0.28em] text-white/40 uppercase sm:bottom-16"
+            className="absolute inset-x-0 bottom-12 text-center text-[0.6875rem] tracking-[0.28em] text-text-muted uppercase sm:bottom-16"
           >
             Click anywhere to skip
           </motion.p>
@@ -163,7 +148,6 @@ export function Splash() {
   );
 }
 
-/** Thin rule that draws out from its centre. The "engineered" cue. */
 function FrameRule({
   className,
   axis,
@@ -179,7 +163,7 @@ function FrameRule({
       initial={{ scaleX: axis === 'x' ? 0 : 1, scaleY: axis === 'y' ? 0 : 1 }}
       animate={{ scaleX: 1, scaleY: 1 }}
       transition={{ duration: 0.85, delay, ease: EASE }}
-      className={`pointer-events-none absolute origin-center bg-white/12 ${className}`}
+      className={`pointer-events-none absolute origin-center bg-border ${className}`}
     />
   );
 }

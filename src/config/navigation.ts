@@ -18,7 +18,7 @@ export type NavGroup = {
 
 export type NavItem =
   | { label: string; href: string; groups?: never; columns?: never }
-  | { label: string; href?: string; groups: NavGroup[]; columns: 2 | 3 | 4 };
+  | { label: string; href?: string; groups: NavGroup[]; columns: 1 | 2 | 3 | 4 };
 
 /* ── Services: 6 groups, 16 pages ──────────────────────────────────── */
 export const serviceGroups: NavGroup[] = [
@@ -211,7 +211,7 @@ export const insightGroups: NavGroup[] = [
     label: 'Insights',
     icon: 'newspaper',
     links: [
-      { label: 'Blog', href: '/blog', description: 'Hiring, visas and engineering practice.' },
+      { label: 'Blog', href: '/blog', description: 'Hiring and engineering practice.' },
       { label: 'Webinars', href: '/webinar', description: 'Live sessions and past recordings.' },
       { label: 'FAQ', href: '/faq', description: 'Straight answers on how we work.' },
       { label: 'Career', href: '/career', description: 'Open roles at InfinitCore IT.' },
@@ -228,9 +228,9 @@ export const insightGroups: NavGroup[] = [
 export const mainNav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About us', href: '/about' },
-  { label: 'Online Training', groups: trainingGroups, columns: 3 },
-  { label: 'Services', groups: serviceGroups, columns: 3 },
-  { label: 'Insights', groups: insightGroups, columns: 2 },
+  { label: 'Online Training', href: '/online-training', groups: trainingGroups, columns: 3 },
+  { label: 'Services', href: '/services', groups: serviceGroups, columns: 3 },
+  { label: 'Insights', groups: insightGroups, columns: 1 },
   { label: 'Contact us', href: '/contact' },
 ];
 

@@ -6,7 +6,7 @@ export type ServicePillar = {
   icon: string;
   href: string;
   points: string[];
-  /** Bento emphasis — 'wide' spans two columns on lg. */
+  /** Bento emphasis, 'wide' spans two columns on lg. */
   span?: 'wide' | 'normal';
 };
 

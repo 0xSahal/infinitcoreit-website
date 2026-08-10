@@ -58,15 +58,8 @@ export function Testimonials() {
                     {active.initials}
                   </span>
                   <span>
-                    <span className="flex items-center gap-2">
-                      <span className="font-display text-[0.9375rem] font-bold">
-                        {active.author}
-                      </span>
-                      {active.isPlaceholder && (
-                        <span className="rounded-pill border border-dashed border-accent/50 px-2 py-0.5 text-[0.625rem] font-semibold tracking-[0.1em] text-accent uppercase">
-                          Sample
-                        </span>
-                      )}
+                    <span className="font-display text-[0.9375rem] font-bold">
+                      {active.author}
                     </span>
                     <span className="block text-[0.8125rem] text-text-muted">{active.role}</span>
                   </span>

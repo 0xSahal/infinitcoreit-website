@@ -11,7 +11,7 @@ export const processSteps: ProcessStep[] = [
     number: '01',
     title: 'Assessment',
     description:
-      'We start with where you actually are. Current skills, visa status, timeline and target roles, mapped against what the market is hiring for right now.',
+      'We start with where you actually are. Current skills, experience, timeline and target roles or cities, mapped against what the India market is hiring for right now.',
     icon: 'clipboard-check',
   },
   {

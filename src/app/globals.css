@@ -18,7 +18,7 @@
 
   --text-primary: #0b1533; /* logo navy */
   --text-secondary: #4a5573;
-  /* Muted is still used at 12–13px, so it has to clear AA (4.5:1) on white,
+  /* Muted is still used at 12-13px, so it has to clear AA (4.5:1) on white,
      bg-secondary and surface-raised alike. Measured: 5.10 / 4.76 / 4.92. */
   --text-muted: #636e88;
 
@@ -43,6 +43,8 @@
   --ring: var(--accent);
   --shadow-card: 0 1px 2px rgb(11 21 51 / 0.04), 0 8px 24px rgb(11 21 51 / 0.06);
   --shadow-lift: 0 2px 4px rgb(11 21 51 / 0.06), 0 18px 44px rgb(11 21 51 / 0.1);
+
+  color-scheme: light;
 }
 
 /* ── Dark ──────────────────────────────────────────────────────────── */
@@ -74,6 +76,15 @@
   --ring: var(--accent);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.36);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 18px 44px rgb(0 0 0 / 0.5);
+
+  /* Native <select> popups ignore most CSS; color-scheme fixes OS dark menus. */
+  color-scheme: dark;
+}
+
+[data-theme='dark'] select,
+[data-theme='dark'] select option {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
 }
 
 /* ── Token mapping ─────────────────────────────────────────────────── */
@@ -101,7 +112,8 @@
   --color-accent-on-navy: var(--accent-on-navy);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  /* next/font sets --font-display-family on <html>; theme token is --font-display. */
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
   --radius-input: 0.625rem;
@@ -128,6 +140,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   /* Lenis drives scrolling itself; native smooth scroll fights it. */

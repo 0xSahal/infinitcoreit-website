@@ -24,8 +24,16 @@ export const contactSchema = z.object({
     .trim()
     .min(20, 'A sentence or two about what you need helps us route this properly.')
     .max(2000),
-  /** Honeypot. Real users never see it; bots fill it in. */
-  website: z.string().max(0).optional(),
+  /** Honeypot. Real users never see it; bots fill it in. Parsed, then discarded. */
+  website: z.string().max(200).optional().or(z.literal('')),
 });
 
 export type ContactValues = z.infer<typeof contactSchema>;
+
+export const newsletterSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Please enter a valid email address.'),
+  /** Honeypot. Real users never see it; bots fill it in. Parsed, then discarded. */
+  website: z.string().max(200).optional().or(z.literal('')),
+});
+
+export type NewsletterValues = z.infer<typeof newsletterSchema>;

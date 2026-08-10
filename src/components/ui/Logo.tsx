@@ -25,10 +25,10 @@ import fullDark from '../../../public/images/logo-full-dark.png';
 
 /**
  * `on` forces a variant for surfaces whose background does not follow the
- * theme. The navy hero and the splash are always dark, so on the light theme
- * they would otherwise render the navy artwork onto navy and vanish.
+ * theme. Prefer `theme` for chrome that follows light/dark. Use `light` or
+ * `dark` only on always-forced surfaces (the splash is always light).
  */
-type Surface = 'theme' | 'dark';
+type Surface = 'theme' | 'light' | 'dark';
 
 function ThemedLogoImage({
   light,
@@ -50,6 +50,10 @@ function ThemedLogoImage({
   // a width-based `sizes` would pin everyone to the 1x asset.
   if (on === 'dark') {
     return <Image src={dark} alt={alt} priority={priority} className={cn('w-auto', className)} />;
+  }
+
+  if (on === 'light') {
+    return <Image src={light} alt={alt} priority={priority} className={cn('w-auto', className)} />;
   }
 
   return (
@@ -96,7 +100,7 @@ export function LogoFull({ className, on }: { className?: string; on?: Surface }
     <ThemedLogoImage
       light={fullLight}
       dark={fullDark}
-      alt={`${siteConfig.name} — ${siteConfig.tagline}`}
+      alt={`${siteConfig.name}, ${siteConfig.tagline}`}
       className={cn('h-24', className)}
       on={on}
     />

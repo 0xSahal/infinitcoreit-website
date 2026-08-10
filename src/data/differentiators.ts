@@ -51,7 +51,7 @@ export const differentiators: Differentiator[] = [
   {
     title: 'Flexible payment structure',
     description:
-      'A two-installment plan designed around the financial reality of international candidates. Transparent fees, no surprise charges.',
+      'A two-installment plan designed around the financial reality of candidates in a job search. Transparent fees, no surprise charges.',
     icon: 'wallet',
   },
 ];

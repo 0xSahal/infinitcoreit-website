@@ -11,7 +11,10 @@ export function StatItem({
   variants: Variants;
 }) {
   return (
-    <motion.div variants={variants} className="border-l border-white/15 pl-5">
+    <motion.div
+      variants={variants}
+      className="border-l border-border pl-5 dark:border-white/15"
+    >
       {children}
     </motion.div>
   );

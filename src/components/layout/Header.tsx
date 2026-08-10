@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, useMotionValueEvent, useScroll } from 'motion/react';
 import { ChevronDown, Menu } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mainNav, primaryCta } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { LogoFull } from '@/components/ui/Logo';
@@ -24,8 +24,12 @@ export function Header() {
   const [condensed, setCondensed] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  /** Horizontal center of a compact menu, relative to the panel container. */
+  const [compactOffset, setCompactOffset] = useState<number | null>(null);
   const timerRef = useRef<number | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const pathname = usePathname();
 
   const { scrollY } = useScroll();
@@ -53,12 +57,34 @@ export function Header() {
     setOpenMenu(null);
   }, []);
 
-  // Nothing closes menus on route change here on purpose: every link inside a
-  // mega menu calls onNavigate and every mobile link calls onClose, so the
-  // panels are already shut by the time navigation happens. An effect watching
-  // `pathname` would just be a second, redundant setState.
+  const openItem = openMenu
+    ? mainNav.find((item) => item.label === openMenu && item.groups)
+    : undefined;
+  const isCompactOpen = Boolean(openItem && openItem.groups && openItem.columns === 1);
 
-  // Escape closes the open mega menu; clicking outside the nav does too.
+  // Keep compact menus (Insights) centered under their trigger while sitting
+  // below the full navbar, same vertical rule as Services / Training.
+  // When closed, ignore stored offset (avoids setState-in-effect on close).
+  const menuOffset = isCompactOpen ? compactOffset : null;
+
+  useLayoutEffect(() => {
+    if (!isCompactOpen || !openMenu) return;
+
+    const update = () => {
+      const trigger = triggerRefs.current[openMenu];
+      const panel = panelRef.current;
+      if (!trigger || !panel) return;
+      const triggerRect = trigger.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      setCompactOffset(triggerRect.left + triggerRect.width / 2 - panelRect.left);
+    };
+
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [isCompactOpen, openMenu, condensed]);
+
+  // Escape closes the open mega menu; clicking outside the nav shell does too.
   useEffect(() => {
     if (!openMenu) return;
 
@@ -83,44 +109,18 @@ export function Header() {
     <>
       <AnnouncementBar />
 
-      {/*
-        DESIGN RULE: every page opens on a dark band (the navy hero here, and a
-        navy PageHeader on inner pages once they exist). That is what lets the
-        un-condensed header be styled light-on-dark unconditionally instead of
-        sniffing the route. If a page is ever built with a light top section,
-        this state needs a variant rather than a one-off override.
-
-        The un-condensed state paints navy rather than going transparent. The
-        header is `sticky`, so it occupies layout space instead of overlaying
-        the hero; transparent therefore revealed the BODY background, which is
-        white on the light theme, and the light-on-dark nav text vanished into
-        it. Dark theme only looked right because its body colour happens to sit
-        a shade off the hero navy. Painting navy makes the announcement bar,
-        the header and the hero one continuous dark block in both themes.
-      */}
       <header
-        data-over-dark={condensed ? undefined : ''}
         className={cn(
-          'group/header sticky top-0 z-[40] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
+          'sticky top-0 z-[40] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
           condensed
             ? 'border-b border-border bg-bg/80 shadow-[0_1px_0_var(--border)] backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70'
-            : 'border-b border-transparent bg-navy-deep'
+            : 'border-b border-border/60 bg-bg'
         )}
       >
-        <div
-          ref={navRef}
-          className="relative mx-auto flex max-w-content items-center gap-6 px-5 sm:px-8 lg:px-12"
-          onMouseLeave={scheduleClose}
-        >
-          {/*
-            Height is driven by CSS rather than a motion `animate`, because the
-            bar needs to be shorter on phones and motion cannot express a
-            responsive target. The stacked lockup needs real height to stay
-            readable, so the header is taller than a wordmark-only header would be.
-          */}
+        <div ref={navRef} className="relative" onMouseLeave={scheduleClose}>
           <div
             className={cn(
-              'flex flex-1 items-center gap-6 transition-[height] duration-300 ease-out',
+              'mx-auto flex max-w-content items-center gap-6 px-5 transition-[height] duration-300 ease-out sm:px-8 lg:px-12',
               condensed ? 'h-[4.5rem] lg:h-[5.5rem]' : 'h-[5.5rem] lg:h-28'
             )}
           >
@@ -130,10 +130,8 @@ export function Header() {
               aria-label={`${siteConfig.name}, home`}
               onFocus={closeNow}
             >
-              {/* The same lockup the footer uses, just scaled. Forced to the
-                  reversed variant while the bar sits over the navy hero. */}
               <LogoFull
-                on={condensed ? 'theme' : 'dark'}
+                on="theme"
                 className={cn(
                   'transition-[height] duration-300 ease-out',
                   condensed ? 'h-12 lg:h-[4.25rem]' : 'h-15 lg:h-[5.25rem]'
@@ -141,7 +139,6 @@ export function Header() {
               />
             </Link>
 
-            {/* Desktop nav */}
             <nav className="ml-auto hidden items-center lg:flex" aria-label="Main">
               <ul className="flex items-center">
                 {mainNav.map((item) => {
@@ -155,8 +152,9 @@ export function Header() {
                           onMouseEnter={scheduleClose}
                           className={cn(
                             'inline-flex h-10 items-center rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
-                            active ? 'text-accent' : 'text-text-secondary hover:text-text-primary',
-                            'group-data-[over-dark]/header:text-white/72 group-data-[over-dark]/header:hover:text-white'
+                            active
+                              ? 'text-accent'
+                              : 'text-text-secondary hover:text-text-primary'
                           )}
                         >
                           {item.label}
@@ -171,6 +169,9 @@ export function Header() {
                   return (
                     <li key={item.label}>
                       <button
+                        ref={(node) => {
+                          triggerRefs.current[item.label] = node;
+                        }}
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={isOpen ? menuId : undefined}
@@ -180,9 +181,9 @@ export function Header() {
                         onClick={() => (isOpen ? closeNow() : setOpenMenu(item.label))}
                         className={cn(
                           'inline-flex h-10 cursor-pointer items-center gap-1 rounded-md px-3.5 text-[0.875rem] font-medium transition-colors duration-200',
-                          isOpen ? 'text-accent' : 'text-text-secondary hover:text-text-primary',
-                          !isOpen &&
-                            'group-data-[over-dark]/header:text-white/72 group-data-[over-dark]/header:hover:text-white'
+                          isOpen
+                            ? 'text-accent'
+                            : 'text-text-secondary hover:text-text-primary'
                         )}
                       >
                         {item.label}
@@ -201,7 +202,7 @@ export function Header() {
             </nav>
 
             <div className="ml-auto flex items-center gap-2.5 lg:ml-3">
-              <ThemeToggle className="hidden group-data-[over-dark]/header:border-white/25 group-data-[over-dark]/header:text-white/80 group-data-[over-dark]/header:hover:border-white group-data-[over-dark]/header:hover:text-white sm:inline-flex" />
+              <ThemeToggle className="hidden sm:inline-flex" />
               <CtaButton href={primaryCta.href} size="sm" className="hidden md:inline-flex">
                 {primaryCta.label}
               </CtaButton>
@@ -210,27 +211,59 @@ export function Header() {
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation"
                 aria-expanded={mobileOpen}
-                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border text-text-secondary transition-colors group-data-[over-dark]/header:border-white/25 group-data-[over-dark]/header:text-white/80 hover:border-accent hover:text-accent lg:hidden"
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border text-text-secondary transition-colors hover:border-accent hover:text-accent lg:hidden"
               >
                 <Menu className="h-[1.05rem] w-[1.05rem]" />
               </button>
             </div>
           </div>
 
-          <AnimatePresence>
-            {mainNav.map((item) =>
-              item.groups && openMenu === item.label ? (
-                <div key={item.label} onMouseEnter={clearTimer}>
-                  <MegaMenu
-                    id={`megamenu-${item.label.replace(/\s+/g, '-').toLowerCase()}`}
-                    groups={item.groups}
-                    columns={item.columns}
-                    onNavigate={closeNow}
-                  />
-                </div>
-              ) : null
-            )}
-          </AnimatePresence>
+          {/*
+            All mega menus share this slot: below the full navbar height.
+            Wide menus span the content width; compact ones (Insights) stay
+            small and are centered under their trigger.
+          */}
+          <div className="pointer-events-none absolute inset-x-0 top-full z-50">
+            <div
+              ref={panelRef}
+              className="relative mx-auto max-w-content px-5 pt-2 sm:px-8 lg:px-12"
+            >
+              <AnimatePresence mode="wait">
+                {openItem?.groups && openMenu ? (
+                  <div
+                    key={openMenu}
+                    className={cn(
+                      'pointer-events-auto',
+                      openItem.columns === 1 &&
+                        'absolute top-0 w-max -translate-x-1/2 pt-2 transition-opacity',
+                      openItem.columns === 1 && menuOffset == null && 'opacity-0'
+                    )}
+                    style={
+                      openItem.columns === 1 && menuOffset != null
+                        ? { left: menuOffset }
+                        : undefined
+                    }
+                    onMouseEnter={clearTimer}
+                  >
+                    <MegaMenu
+                      id={`megamenu-${openMenu.replace(/\s+/g, '-').toLowerCase()}`}
+                      groups={openItem.groups}
+                      columns={openItem.columns}
+                      onNavigate={closeNow}
+                      hubHref={openItem.href}
+                      hubLabel={
+                        openItem.href === '/services'
+                          ? 'View all services'
+                          : openItem.href === '/online-training'
+                            ? 'View all training'
+                            : undefined
+                      }
+                    />
+                  </div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </header>
 
