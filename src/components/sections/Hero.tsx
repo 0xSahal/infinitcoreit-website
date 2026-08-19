@@ -18,7 +18,7 @@ import { images } from '@/data/images';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const headline = ['We build', 'your software.', 'We staff', 'your team.'];
+const headline = ['We build', 'your software.', 'We get you', 'hired.'];
 
 const doors = [
   {
@@ -27,9 +27,9 @@ const doors = [
     href: '/contact',
   },
   {
-    label: 'Hire engineers',
-    statement: 'Contract, contract-to-hire, permanent placement and dedicated teams',
-    href: '/contact?enquiry=hiring',
+    label: 'Get hired',
+    statement: 'Resume, applications, interviews and offer support, run for you',
+    href: '/contact?enquiry=candidate',
   },
 ];
 

@@ -10,7 +10,7 @@ const paths = [
     id: 'build',
     eyebrow: '01 / Build',
     title: 'Software, shipped by us.',
-    body: 'You bring the problem. Our team designs, builds, and ships it, then keeps it running. US, Canada, UK and Gulf.',
+    body: 'You bring the problem. Our team designs, builds, and ships it, then keeps it running. Worldwide, including the US and Canada.',
     points: [
       'Software Development',
       'Web & Digital',
@@ -22,18 +22,21 @@ const paths = [
     image: images.software,
   },
   {
-    id: 'staff',
-    eyebrow: '02 / Staff',
-    title: 'Engineers, ready to start.',
-    body: 'You need people. We source, screen, and place engineers who contribute from week one. India, expanding globally.',
+    id: 'careers',
+    eyebrow: '02 / Get hired',
+    // This half speaks to the job seeker, not to an employer. We are not
+    // contracted by companies to supply staff: candidates come to us directly
+    // and we run their search for them. India only.
+    title: 'Your next job, handled.',
+    body: 'You want a better role. We rewrite your resume, apply on your behalf, line up the interviews and stay with you until you have an offer. India.',
     points: [
-      'Contract Staffing',
-      'Contract-to-Hire',
-      'Permanent Placement',
-      'Dedicated Teams',
+      'Resume rewritten to clear ATS',
+      'Applications sent on your behalf',
+      'Interviews lined up and scheduled',
+      'With you until you have the offer',
     ],
-    cta: { label: 'Talk about hiring', href: '/contact?enquiry=hiring' },
-    image: images.staffing,
+    cta: { label: 'Start your job search', href: '/contact?enquiry=candidate' },
+    image: images.candidates,
   },
 ];
 
@@ -42,7 +45,7 @@ export function DualPath() {
     <Section id="for-you">
       <SectionHeading
         title="Two halves of one business."
-        intro="Build a product with our team, or add our engineers to yours. A client who builds with us can staff with us, on one contract, with the same people accountable."
+        intro="Two things, and two different people. Companies come to us to get software built. Job seekers come to us to get hired."
       />
 
       <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
