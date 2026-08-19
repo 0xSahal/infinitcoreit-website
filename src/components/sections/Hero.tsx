@@ -99,7 +99,7 @@ export function Hero() {
           {...fade(0.55)}
           className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.1875rem] dark:text-white/72"
         >
-          We place job seekers into India tech roles, staff teams across the US and Canada, and
+          We place job seekers into roles across India, engineering and management alike, and
           give growing companies the engineers, testers and cloud teams to ship what is next.
         </motion.p>
       </Container>

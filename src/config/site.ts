@@ -8,7 +8,7 @@ export const siteConfig = {
   name: 'INFINITCORE IT',
   tagline: 'Consulting Beyond Limits.',
   shortDescription:
-    'Two halves of one business. We build and ship software for companies in the US, Canada, the UK and the Gulf, and place screened engineers with teams across India.',
+    'Two halves of one business. We build and ship software for companies worldwide, and we help job seekers across India land their next role, whatever the function.',
   url: 'https://infinitcoreit.com', // TODO(client): confirm production domain
 
   contact: {

@@ -28,7 +28,7 @@ const paths = [
     // contracted by companies to supply staff: candidates come to us directly
     // and we run their search for them. India only.
     title: 'Your next job, handled.',
-    body: 'You want a better role. We rewrite your resume, apply on your behalf, line up the interviews and stay with you until you have an offer. India.',
+    body: 'You want a better role. We rewrite your resume, apply on your behalf, line up the interviews and stay with you until you have an offer. Engineering, management or anything else you are qualified for. India.',
     points: [
       'Resume rewritten to clear ATS',
       'Applications sent on your behalf',
