@@ -1,15 +1,17 @@
 /**
  * Single source of truth for brand + contact details.
  *
- * TODO(client): every value marked PLACEHOLDER below must be replaced with real
- * InfinitCore IT details before launch. Nothing here is copied from any other company.
+ * Canonical brand is "Infinit Core IT" (build prompt v2, decision D-018).
+ * "InfiniCore" and the all-caps "INFINITCORE IT" lockup are both retired.
+ *
+ * TODO(client): every value marked PLACEHOLDER must be replaced before launch.
  */
 export const siteConfig = {
-  name: 'INFINITCORE IT',
-  tagline: 'Consulting Beyond Limits.',
+  name: 'Infinit Core IT',
+  tagline: 'Consulting Beyond Limits',
   shortDescription:
-    'IT staffing, consulting and training. We place talent into India tech roles, staff teams across the US and Canada, and build the software growing companies need.',
-  url: 'https://infinitcoreit.com', // TODO(client): confirm production domain
+    'Product engineering for companies worldwide, and vetted engineers placed with teams across India.',
+  url: 'https://infinitcoreit.com',
 
   contact: {
     email: 'info@infinitcoreit.com', // PLACEHOLDER
@@ -36,7 +38,7 @@ export const siteConfig = {
    */
   announcement: {
     text: '',
-    linkLabel: 'Check eligibility',
+    linkLabel: '',
     linkHref: '/contact',
   },
 } as const;

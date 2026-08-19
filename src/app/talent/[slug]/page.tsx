@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CourseTemplate } from "@/components/pages/CourseTemplate";
-import { getCoursePage, courseSlugs } from "@/data/coursePages";
+import { ServiceTemplate } from "@/components/pages/ServiceTemplate";
+import { getTalentPage, talentSlugs } from "@/data/talentPages";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return courseSlugs.map((slug) => ({ slug }));
+  return talentSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = getCoursePage(slug);
+  const page = getTalentPage(slug);
   if (!page) return {};
   return {
-    title: `${page.title} Training`,
+    title: page.title,
     description: page.summary,
   };
 }
 
-export default async function CourseDetailPage({ params }: Props) {
+export default async function TalentDetailPage({ params }: Props) {
   const { slug } = await params;
-  const page = getCoursePage(slug);
+  const page = getTalentPage(slug);
   if (!page) notFound();
-  return <CourseTemplate page={page} />;
+  return <ServiceTemplate page={page} />;
 }

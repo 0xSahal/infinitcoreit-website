@@ -24,7 +24,10 @@ export function ServiceTemplate({ page }: { page: ServicePage }) {
           label: page.ctaLabel ?? "Talk to us",
           href: page.ctaHref ?? "/contact",
         }}
-        secondaryCta={{ label: "All services", href: "/services" }}
+        secondaryCta={{
+          label: page.indexLabel ?? "All services",
+          href: page.indexHref ?? "/services",
+        }}
       />
 
       <Section className="bg-bg">

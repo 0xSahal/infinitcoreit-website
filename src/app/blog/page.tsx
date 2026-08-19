@@ -10,14 +10,23 @@ import { POSTS_QUERY } from "@/sanity/lib/queries";
 import { siteConfig } from "@/config/site";
 import type { PostCard } from "@/sanity/types";
 
+/*
+ * The blog is not launching yet. Build prompt v2 §8 keeps it as "structure
+ * ready, not launching": the code stays on disk, but the route is absent from
+ * the nav, the footer and the sitemap, and is not indexed.
+ *
+ * To launch it: drop the `robots` block below, re-add "/blog" to
+ * src/app/sitemap.ts, and put a link back in the footer.
+ */
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Blog",
   description:
-    "Notes on hiring and engineering practice from INFINITCORE IT.",
+    "Notes on hiring and engineering practice from Infinit Core IT.",
   openGraph: {
     title: "Blog",
     description:
-      "Notes on hiring and engineering practice from INFINITCORE IT.",
+      "Notes on hiring and engineering practice from Infinit Core IT.",
     url: `${siteConfig.url}/blog`,
     type: "website",
   },

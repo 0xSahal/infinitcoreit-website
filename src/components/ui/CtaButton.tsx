@@ -10,16 +10,23 @@ const base =
   'transition-[background-color,color,border-color,box-shadow,transform] duration-200 ' +
   'cursor-pointer whitespace-nowrap disabled:pointer-events-none disabled:opacity-55';
 
+/*
+ * Primary fills blue-600 in BOTH themes, per v2 §01, and never `bg-accent`.
+ * On dark, --accent is blue-300 (a light blue chosen so link TEXT clears AA);
+ * white on that measures 1.8:1. --accent-fill is blue-600, where white
+ * measures 5.48:1.
+ */
 const variants: Record<Variant, string> = {
   primary:
-    'bg-accent text-on-accent shadow-[0_1px_2px_rgb(11_21_51/0.12),0_8px_20px_var(--accent-glow)] ' +
-    'hover:bg-accent-strong hover:shadow-[0_2px_4px_rgb(11_21_51/0.14),0_14px_32px_var(--accent-glow)] ' +
+    'bg-accent-fill text-white shadow-[0_1px_2px_rgb(2_8_44/0.12),0_8px_20px_var(--accent-glow)] ' +
+    'hover:brightness-110 hover:shadow-[0_2px_4px_rgb(2_8_44/0.14),0_14px_32px_var(--accent-glow)] ' +
     'active:translate-y-px',
   secondary:
     'border border-border-strong bg-surface text-text-primary hover:border-accent hover:text-accent',
   ghost: 'text-text-primary hover:text-accent',
+  // v2 §01: "a ghost button with a --mist-200 hairline border"
   onDark:
-    'border border-white/25 bg-white/5 text-on-navy backdrop-blur-sm hover:border-white/50 hover:bg-white/10',
+    'border border-mist-200/40 text-on-navy hover:border-mist-200 hover:bg-mist-200/10',
 };
 
 const sizes: Record<Size, string> = {

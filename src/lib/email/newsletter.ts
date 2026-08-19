@@ -209,7 +209,7 @@ function buildThankYouEmail(payload: NewsletterPayload) {
     "",
     "No spam, and you can unsubscribe by replying to any of these emails.",
     "",
-    `— ${siteConfig.name}`,
+    `${siteConfig.name}`,
     siteConfig.tagline,
   ].join("\n");
 
@@ -218,7 +218,7 @@ function buildThankYouEmail(payload: NewsletterPayload) {
       You are on the list.
     </p>
     <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: ${colors.text};">
-      Expect occasional notes on the US and Canadian tech market, India hiring, and what is actually getting people hired — not a weekly flood.
+      Expect occasional notes on building software and hiring engineers. A few a month, not a weekly flood.
     </p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 22px; background-color: ${colors.accentSoft}; border-radius: 12px;">
       <tr>
@@ -247,10 +247,10 @@ function buildThankYouEmail(payload: NewsletterPayload) {
   `;
 
   return {
-    subject: `You are subscribed — ${siteConfig.name}`,
+    subject: `You are subscribed | ${siteConfig.name}`,
     text,
     html: emailShell({
-      preheader: "You are on the INFINITCORE IT hiring news list.",
+      preheader: "You are on the Infinit Core IT hiring news list.",
       eyebrow: "Newsletter",
       title: "Thanks for subscribing",
       bodyHtml,

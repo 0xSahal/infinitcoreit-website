@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <PageHero
         title="Page not found"
-        lead="That URL does not match anything on this site. Head home or browse services and training from the menu."
+        lead="That URL does not match anything on this site. Head home, or pick up one of the two pillars below."
         primaryCta={{ label: "Go home", href: "/" }}
         secondaryCta={{ label: "Contact us", href: "/contact" }}
       />
@@ -16,8 +16,11 @@ export default function NotFound() {
           <CtaButton href="/services" variant="secondary">
             Services
           </CtaButton>
-          <CtaButton href="/online-training" variant="secondary">
-            Online training
+          <CtaButton href="/talent" variant="secondary">
+            Talent
+          </CtaButton>
+          <CtaButton href="/work" variant="secondary">
+            Work
           </CtaButton>
         </div>
       </Section>
