@@ -20,18 +20,18 @@ export const testimonials: Testimonial[] = [
     id: 't-1',
     quote:
       'I had been applying for months and getting silence. What changed was not some magic resume trick. They sat with me, rewrote the story so it actually matched the roles, and then kept going until someone called back. I landed a full-time offer about three months in. Still feels a bit unreal.',
-    author: 'Priya Nair',
+    author: 'Tarun',
     role: 'Software engineer, placed in India',
-    initials: 'PN',
+    initials: 'T',
     isPlaceholder: true,
   },
   {
     id: 't-2',
     quote:
       'We needed two mid-level engineers and did not have time to wade through a hundred half-fit profiles. They sent a short list that was already screened. We hired both within a few weeks. Straightforward, no theatre.',
-    author: 'Marcus Hale',
-    role: 'Engineering manager, product company',
-    initials: 'MH',
+    author: 'Srija Nagella',
+    role: 'Placed through Infinit Core IT',
+    initials: 'SN',
     isPlaceholder: true,
   },
   {
