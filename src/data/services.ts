@@ -16,7 +16,7 @@ export const servicePillars: ServicePillar[] = [
     title: 'IT Staffing & Recruitment',
     outcome: 'Roles filled',
     description:
-      'Contract, contract-to-hire and direct placement across the US and Canada. We source, screen and present only the candidates worth your interview slots.',
+      'Contract, contract-to-hire, direct placement and dedicated teams. We source, screen and present only the candidates worth your interview slots.',
     icon: 'users',
     href: '/services/usa-it-staffing',
     points: ['USA IT Staffing', 'Canada IT Staffing', 'Talent Acquisition'],
@@ -55,20 +55,20 @@ export const servicePillars: ServicePillar[] = [
   {
     id: 'training',
     title: 'Online Training',
-    outcome: 'Skills that hire',
+    outcome: 'Teams levelled up',
     description:
-      'Twenty-five instructor-led programs mapped to roles employers are actually posting, from DevOps to Product Management.',
+      'Instructor-led programs mapped to roles the market is actually posting, delivered to your team or to individuals.',
     icon: 'graduation-cap',
     href: '/online-training/devops',
-    points: ['25 live programs', 'Role-mapped curriculum', 'Placement track'],
+    points: ['25 live programs', 'Role-mapped curriculum', 'Corporate cohorts'],
     span: 'wide',
   },
   {
     id: 'partner',
     title: 'Supporting Partner Services',
-    outcome: 'Profiles that get read',
+    outcome: 'Shortlists that read well',
     description:
-      'ATS-optimized resumes, cover letters and profile marketing so the right people see your application.',
+      'Resume and profile standards we apply before a candidate reaches your inbox, so you read signal rather than formatting.',
     icon: 'file-text',
     href: '/services/sample-resumes',
     points: ['Sample Resumes', 'Cover Letters', 'Profile Marketing'],

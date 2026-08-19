@@ -7,8 +7,8 @@ export function Differentiators() {
   return (
     <Section id="why-us">
       <SectionHeading
-        title="What the program includes"
-        intro="Everything below is part of the placement engagement. No tier system, no upsell at the point you need the thing most."
+        title="Why Infinit Core IT"
+        intro="Four things we can point at, rather than four adjectives."
       />
 
       <div className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">

@@ -7,32 +7,33 @@ import { images } from '@/data/images';
 
 const paths = [
   {
-    id: 'candidates',
-    eyebrow: 'For job seekers',
-    title: 'You need the interview, not another rejection email',
-    body: 'Built for job seekers in India who need quality interviews, not another stack of unanswered applications.',
+    id: 'build',
+    eyebrow: '01 / Build',
+    title: 'Software, shipped by us.',
+    body: 'You bring the problem. Our team designs, builds, and ships it, then keeps it running. US, Canada, UK and Gulf.',
     points: [
-      'ATS-optimized resume rebuilt from scratch',
-      'Your profile marketed to companies actively hiring',
-      'Direct routes to hiring managers, not application queues',
-      'Support that continues until you are placed',
+      'Software Development',
+      'Web & Digital',
+      'Quality Engineering',
+      'Cloud & DevOps',
+      'Corporate Upskilling',
     ],
-    cta: { label: 'See the placement program', href: '/services/talent-acquisition' },
-    image: images.candidates,
+    cta: { label: 'Explore services', href: '/services' },
+    image: images.software,
   },
   {
-    id: 'employers',
-    eyebrow: 'For employers',
-    title: 'You need the role filled and the thing shipped',
-    body: 'Staffing across the US and Canada, plus engagement teams for software, QA and cloud when hiring is not the fastest route.',
+    id: 'staff',
+    eyebrow: '02 / Staff',
+    title: 'Engineers, ready to start.',
+    body: 'You need people. We source, screen, and place engineers who contribute from week one. India, expanding globally.',
     points: [
-      'Contract, contract-to-hire and direct placement',
-      'Pre-screened candidates, not resume volume',
-      'Software, QA and DevOps teams on demand',
-      'One partner across talent and delivery',
+      'Contract Staffing',
+      'Contract-to-Hire',
+      'Permanent Placement',
+      'Dedicated Teams',
     ],
-    cta: { label: 'Talk about your roles', href: '/contact' },
-    image: images.employers,
+    cta: { label: 'Talk about hiring', href: '/contact?enquiry=hiring' },
+    image: images.staffing,
   },
 ];
 
@@ -40,8 +41,8 @@ export function DualPath() {
   return (
     <Section id="for-you">
       <SectionHeading
-        title="Two problems. One partner."
-        intro="Most firms pick a side. We work both, which means the person we place and the company we place them at are each getting our full attention."
+        title="Two halves of one business."
+        intro="Build a product with our team, or add our engineers to yours. A client who builds with us can staff with us, on one contract, with the same people accountable."
       />
 
       <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">

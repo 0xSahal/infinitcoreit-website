@@ -18,18 +18,18 @@ import { images } from '@/data/images';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const headline = ['The interview', 'you cannot get.', 'The hire you', 'cannot make.'];
+const headline = ['We build', 'the software.', 'Or we build', 'your team.'];
 
 const doors = [
   {
-    label: 'I am looking for a role',
-    statement: 'Get in front of someone who can actually hire you',
-    href: '#for-you',
+    label: 'Start a project',
+    statement: 'You bring the problem. We design, build and ship it, then keep it running',
+    href: '/contact',
   },
   {
-    label: 'I am hiring',
-    statement: 'Fill the role, or get a team that ships',
-    href: '/contact',
+    label: 'Hire engineers',
+    statement: 'You need people. We source, screen and place engineers who contribute from week one',
+    href: '/contact?enquiry=hiring',
   },
 ];
 
@@ -99,8 +99,8 @@ export function Hero() {
           {...fade(0.55)}
           className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.1875rem] dark:text-white/72"
         >
-          We place job seekers into India tech roles, staff teams across the US and Canada, and
-          give growing companies the engineers, testers and cloud teams to ship what is next.
+          Product engineering for companies worldwide. Vetted engineers placed with teams
+          across India.
         </motion.p>
       </Container>
 

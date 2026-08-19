@@ -10,8 +10,8 @@ export function Services() {
   return (
     <Section id="services" className="bg-bg">
       <SectionHeading
-        title="What we actually do"
-        intro="Six service lines that share one pipeline. The recruiters know what the engineers can build, and the trainers know what the recruiters are being asked for."
+        title="What we do"
+        intro="Two pillars, one delivery team. The engineers who build your software are the ones who screen the engineers we place with you."
       />
 
       <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-2 lg:grid-cols-3">

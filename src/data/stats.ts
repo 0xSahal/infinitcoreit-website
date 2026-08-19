@@ -13,25 +13,25 @@ export const stats: Stat[] = [
   {
     value: 3,
     suffix: '+',
-    label: 'Years in the industry',
-    detail: 'Placing and building since day one.',
+    label: 'Years running',
+    detail: 'Building and staffing since day one.',
   },
   {
     value: 500,
     suffix: '+',
-    label: 'Projects completed',
-    detail: 'Across staffing, software, QA and cloud.',
+    label: 'Projects delivered',
+    detail: 'Across software, web, QA and cloud.',
   },
   {
     value: 200,
     suffix: '+',
-    label: 'Placements achieved',
-    detail: 'Candidates placed into full-time India tech roles.',
+    label: 'Engineers placed',
+    detail: 'Placed with client teams and contributing.',
   },
   {
     value: 400,
     suffix: '+',
-    label: 'Students trained',
-    detail: 'Through our instructor-led online programs.',
+    label: 'Professionals trained',
+    detail: 'Through our instructor-led programs.',
   },
 ];

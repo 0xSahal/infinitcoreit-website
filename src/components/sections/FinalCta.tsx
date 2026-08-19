@@ -18,8 +18,8 @@ export function FinalCta() {
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <SectionHeading
-            title="Tell us what you need"
-            intro="Whether you are chasing your next role or your next hire, start with a conversation. It costs nothing and it is the fastest way to find out if we are the right fit."
+            title="Two ways in."
+            intro="Tell us what you are building, or tell us who you need. It costs nothing and it is the fastest way to find out if we are the right fit."
           />
 
           <ul className="mt-8 space-y-3">

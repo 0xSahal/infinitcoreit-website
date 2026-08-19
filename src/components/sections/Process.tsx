@@ -28,8 +28,8 @@ export function Process() {
           {/* Sticky left rail */}
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading
-              title="Training to placement, in six steps"
-              intro="This is the path a candidate actually walks with us. No stage gets skipped because it is the inconvenient one."
+              title="How we work"
+              intro="The path a build engagement follows. Every stage produces something you can look at, so you are never waiting on a status update to know where the work stands."
             />
 
             <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-card lg:block">
@@ -48,7 +48,7 @@ export function Process() {
 
             <div className="mt-8">
               <CtaButton href="/contact" size="md">
-                Start with an assessment
+                Start a project
               </CtaButton>
             </div>
           </div>

@@ -4,54 +4,38 @@ export type Differentiator = {
   icon: string;
 };
 
-/** What the placement program actually includes. */
+/**
+ * Build prompt v2 §06. Four points, each a claim the company can defend
+ * rather than an adjective.
+ *
+ * TODO(client): v2 is explicit that none of these four may ship until the
+ * client confirms each is true and deliverable. "An undeliverable promise on
+ * the homepage becomes a dispute in month three." Confirm before launch, or
+ * delete the entry.
+ */
 export const differentiators: Differentiator[] = [
   {
-    title: 'Exclusive job openings',
+    title: 'Both halves under one roof',
     description:
-      'Roles that never reach Indeed or LinkedIn, surfaced through direct relationships with founders, hiring managers and technical recruiters.',
-    icon: 'key-round',
-  },
-  {
-    title: 'ATS-optimized resumes',
-    description:
-      'Custom resume development built to clear Applicant Tracking Systems, then written to hold a human reader once it does.',
-    icon: 'file-check',
-  },
-  {
-    title: 'Targeted profile marketing',
-    description:
-      'Your profile promoted to companies and positions that match your skills and goals, not blasted at everything with an opening.',
-    icon: 'send',
-  },
-  {
-    title: 'Premium job portals',
-    description:
-      'Access to paid hiring platforms and premium job boards that individual candidates cannot reach on their own.',
-    icon: 'layers',
-  },
-  {
-    title: 'Direct hiring-manager contact',
-    description:
-      'Tooling that identifies the actual decision maker for a role so your application arrives as a personal introduction.',
-    icon: 'user-search',
-  },
-  {
-    title: 'Interview strategy',
-    description:
-      'Preparation focused on quality interviews rather than volume. Fewer applications, better conversations, faster offers.',
-    icon: 'target',
-  },
-  {
-    title: 'Support until placement',
-    description:
-      'We do not stop at a set number of introductions. Support continues until the placement is secured.',
+      'A client who builds with us can staff with us. One contract owner, one point of contact, no handover between vendors.',
     icon: 'handshake',
   },
   {
-    title: 'Flexible payment structure',
+    title: 'Engineers screened by engineers',
     description:
-      'A two-installment plan designed around the financial reality of candidates in a job search. Transparent fees, no surprise charges.',
-    icon: 'wallet',
+      'Technical screening is run by people who write code, not by recruiters matching keywords against a job description.',
+    icon: 'user-search',
+  },
+  {
+    title: 'Shortlist turnaround in the contract',
+    description:
+      'Five working days to a screened shortlist, written into the agreement rather than promised in a call.',
+    icon: 'target',
+  },
+  {
+    title: 'Direct access to the people doing the work',
+    description:
+      'You talk to the engineers on your project. No account manager relaying questions to a team you never meet.',
+    icon: 'users',
   },
 ];
