@@ -29,8 +29,11 @@ const src = (id: string, w = 1600, q = 78) =>
  */
 export const images = {
   hero: {
-    src: src("photo-1522071820081-009f0129c71c", 2000),
-    alt: "Software engineers working together around a shared table, code open on their laptop screens",
+    // Client-supplied, generated to brief. Local rather than Unsplash: the
+    // composition is built around this hero's wash (subject right of centre,
+    // quiet left third) so it must not be swapped casually.
+    src: "/images/hero.jpg",
+    alt: "Two engineers at a desk reviewing code on a monitor in an open-plan office, colleagues working behind them",
   },
   candidates: {
     src: src("photo-1543269865-cbf427effbad", 1200),

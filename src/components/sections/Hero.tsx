@@ -81,12 +81,12 @@ export function Hero() {
       />
 
       <Container className="relative flex flex-1 flex-col justify-center pt-16 pb-14 md:pt-24 lg:pb-20">
-        <h1 className="max-w-[16ch] font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.0] font-medium tracking-[-0.032em] text-text-primary dark:text-white">
+        <h1 className="max-w-[15ch] font-display text-[clamp(2.6rem,6vw,5.25rem)] leading-[0.98] font-bold tracking-[-0.035em] text-text-primary dark:text-white">
           {headline.map((text, i) => (
             <span key={text} className="block overflow-hidden pb-[0.08em]">
               <motion.span className="block" {...line(i)}>
                 {i > 1 ? (
-                  <span className="text-text-secondary dark:text-white/55">{text}</span>
+                  <span className="text-accent">{text}</span>
                 ) : (
                   text
                 )}
@@ -99,9 +99,8 @@ export function Hero() {
           {...fade(0.55)}
           className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.1875rem] dark:text-white/72"
         >
-          Two halves of one business. We design, build and ship products for companies in the
-          US, Canada, the UK and the Gulf. And we place screened engineers with teams across
-          India, shortlisted in five working days.
+          We place job seekers into India tech roles, staff teams across the US and Canada, and
+          give growing companies the engineers, testers and cloud teams to ship what is next.
         </motion.p>
       </Container>
 
