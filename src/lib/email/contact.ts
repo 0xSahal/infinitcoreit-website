@@ -248,7 +248,7 @@ function buildThankYouEmail(payload: ContactPayload) {
     "",
     "If anything urgent comes up before then, just reply to this email.",
     "",
-    `${siteConfig.name}`,
+    `— ${siteConfig.name}`,
     siteConfig.tagline,
   ].join("\n");
 
@@ -287,10 +287,10 @@ function buildThankYouEmail(payload: ContactPayload) {
   `;
 
   return {
-    subject: `We received your message | ${siteConfig.name}`,
+    subject: `We received your message — ${siteConfig.name}`,
     text,
     html: emailShell({
-      preheader: `Thanks ${firstName}. We got your message and will reply within one business day.`,
+      preheader: `Thanks ${firstName} — we got your message and will reply within one business day.`,
       eyebrow: "Message received",
       title: "Thank you for reaching out",
       bodyHtml,

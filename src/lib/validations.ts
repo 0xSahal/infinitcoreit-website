@@ -1,16 +1,9 @@
 import { z } from 'zod';
 
-/**
- * The site sells to companies (v2 decision D-016), so the enquiry types are
- * the two pillars plus training delivered to a client's own team. There is no
- * candidate option: candidates reach us through /talent-network, not here.
- *
- * `hiring` matches the ?enquiry=hiring parameter the Talent CTA carries.
- */
 export const audienceOptions = [
-  { value: 'project', label: 'A project to build' },
-  { value: 'hiring', label: 'Engineers to hire' },
-  { value: 'upskilling', label: 'Training for our team' },
+  { value: 'candidate', label: 'Looking for a role' },
+  { value: 'employer', label: 'Hiring talent' },
+  { value: 'training', label: 'Interested in training' },
 ] as const;
 
 export const contactSchema = z.object({
@@ -23,7 +16,7 @@ export const contactSchema = z.object({
     .optional()
     .or(z.literal(''))
     .refine((v) => !v || /^[\d\s()+-]{7,20}$/.test(v), 'Please enter a valid phone number.'),
-  audience: z.enum(['project', 'hiring', 'upskilling'], {
+  audience: z.enum(['candidate', 'employer', 'training'], {
     message: 'Please tell us which applies to you.',
   }),
   message: z

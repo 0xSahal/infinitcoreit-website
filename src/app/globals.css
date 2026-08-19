@@ -8,99 +8,70 @@
 */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/*
-  Palette from build prompt v2 §1:
-
-    --navy-950 #02082C   page background, deepest surfaces
-    --navy-900 #041C5D   elevated surfaces, cards on dark
-    --blue-600 #0563DD   primary action
-    --blue-500 #0498F9   core line gradient mid stop
-    --blue-300 #54BFFF   core line gradient end, accents
-    --slate-500 #6E727C  secondary text on light
-    --mist-200 #C4D9E9   body text on dark, dividers
-
-  ONE DELIBERATE DEPARTURE, on measured evidence. v2 assigns blue-600 to
-  "primary action, links". As link TEXT on dark it measures 3.57:1 on the page
-  background and 2.89:1 on cards, both under AA. So on dark surfaces blue-600
-  is a fill only (white on it measures 5.48:1) and blue-300 carries links and
-  accent text at 9.57:1. On light, blue-600 works as a link at 5.48:1 and is
-  used as specified. No colour outside v2's list was invented.
-
-  Every ratio below is measured, not estimated. Re-measure if a value changes.
-*/
-
 /* ── Light ─────────────────────────────────────────────────────────── */
 :root,
 [data-theme='light'] {
   --bg: #ffffff;
-  --bg-secondary: #f7f9fc;
+  --bg-secondary: #f5f7fb;
   --surface: #ffffff;
-  --surface-raised: #f7f9fc;
+  --surface-raised: #f9fbff;
 
-  --text-primary: #02082c; /* navy-950. 19.56 on bg, 18.54 on bg-secondary */
-  /* Derived. slate-500 moves down to the muted tier, because a third tier
-     lighter than it would drop under 4.5. Both tiers pass this way. */
-  --text-secondary: #565a63; /* 6.91 / 6.55 */
-  --text-muted: #6e727c; /* slate-500. 4.82 / 4.57 */
+  --text-primary: #0b1533; /* logo navy */
+  --text-secondary: #4a5573;
+  /* Muted is still used at 12-13px, so it has to clear AA (4.5:1) on white,
+     bg-secondary and surface-raised alike. Measured: 5.10 / 4.76 / 4.92. */
+  --text-muted: #636e88;
 
-  --accent: #0563dd; /* blue-600. 5.48 / 5.19 as link text */
-  --accent-strong: #044fb4; /* hover. 7.55 / 7.16 */
-  --accent-soft: #e7f0fd;
-  --accent-glow: rgb(5 99 221 / 0.14);
+  --accent: #0b5cff; /* logo blue */
+  --accent-strong: #0044d6;
+  --accent-soft: #e8f0ff;
+  --accent-glow: rgb(11 92 255 / 0.14);
 
-  --accent-fill: #0563dd; /* blue-600. Button fills in both themes. */
-  --on-accent: #ffffff; /* on a blue-600 fill: 5.48 */
-  --on-navy: #c4d9e9; /* mist-200 */
+  --on-accent: #ffffff;
+  --on-navy: #eaeffa;
 
-  --border: #dce7f2;
-  --border-strong: #c4d9e9; /* mist-200 */
+  --border: #e2e8f5;
+  --border-strong: #cdd7ec;
 
-  --navy: #041c5d; /* navy-900 */
-  --navy-deep: #02082c; /* navy-950 */
-  /* Navy bands stay navy in both themes, so their text cannot follow the
-     theme. Measured on navy-950: accent 9.57, muted 7.79.
-     v2 §02 specifies slate-500 for the pillar numbers, but slate-500 on
-     navy-950 measures 4.06 and fails AA, so the muted tier is lifted here. */
-  --accent-on-navy: #54bfff;
-  --muted-on-navy: #8fa6be;
+  --navy: #0b1533;
+  --navy-deep: #070c1c;
+  /* Fixed, theme-independent. The navy band is navy in both themes, so the
+     theme accent is wrong there: on light it resolves to #0044d6, which
+     measures 2.59:1 on navy and fails AA. Measured here: 7.4:1. */
+  --accent-on-navy: #7aa8ff;
 
   --ring: var(--accent);
-  --shadow-card: 0 1px 2px rgb(2 8 44 / 0.04), 0 8px 24px rgb(2 8 44 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(2 8 44 / 0.06), 0 18px 44px rgb(2 8 44 / 0.1);
+  --shadow-card: 0 1px 2px rgb(11 21 51 / 0.04), 0 8px 24px rgb(11 21 51 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(11 21 51 / 0.06), 0 18px 44px rgb(11 21 51 / 0.1);
 
   color-scheme: light;
 }
 
 /* ── Dark ──────────────────────────────────────────────────────────── */
 [data-theme='dark'] {
-  --bg: #02082c; /* navy-950 */
-  --bg-secondary: #041c5d; /* navy-900 */
-  --surface: #041c5d; /* navy-900, cards on dark */
-  --surface-raised: #052473; /* derived. white 13.94, mist-200 9.59 */
+  --bg: #070c1c;
+  --bg-secondary: #0d1428;
+  --surface: #0d1428;
+  --surface-raised: #121b34;
 
-  --text-primary: #ffffff; /* 19.56 on bg, 15.80 on surface */
-  --text-secondary: #c4d9e9; /* mist-200. 13.46 / 10.87 */
-  --text-muted: #8fa6be; /* derived. 7.79 on bg, 6.29 on surface, 5.55 on raised */
+  --text-primary: #eaeffa;
+  --text-secondary: #9aa6c4;
+  /* Measured on bg / bg-secondary / surface-raised: 5.72 / 5.37 / 5.01. */
+  --text-muted: #7d8bad;
 
-  /* blue-300, not blue-600: see the note above the light block. 9.57 / 7.73 */
-  --accent: #54bfff;
-  --accent-strong: #8ad3ff; /* hover. 11.96 / 9.66 */
-  --accent-soft: #04123f;
-  --accent-glow: rgb(84 191 255 / 0.22);
+  --accent: #3b82ff; /* lifted for contrast on navy */
+  --accent-strong: #6aa0ff;
+  --accent-soft: #0f1e42;
+  --accent-glow: rgb(59 130 255 / 0.22);
 
-  /* Buttons still fill blue-600 per v2; white on it measures 5.48. */
-  --accent-fill: #0563dd;
-  --on-accent: #ffffff;
-  --on-navy: #c4d9e9;
+  --on-accent: #04091a;
+  --on-navy: #eaeffa;
 
-  /* v2 §04: 1px border in mist-200 at 12%. */
-  --border: rgb(196 217 233 / 0.12);
-  --border-strong: rgb(196 217 233 / 0.24);
+  --border: #1b2542;
+  --border-strong: #2a3760;
 
-  --navy: #041c5d;
-  --navy-deep: #02082c;
-  --accent-on-navy: #54bfff;
-  --muted-on-navy: #8fa6be;
+  --navy: #0b1533;
+  --navy-deep: #04091a;
 
   --ring: var(--accent);
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.36);
@@ -130,19 +101,8 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-fill: var(--accent-fill);
   --color-on-accent: var(--on-accent);
   --color-on-navy: var(--on-navy);
-
-  /* v2's raw scale, theme-independent. Reach for the semantic tokens above
-     first; these exist for the core line gradient and fixed navy bands. */
-  --color-navy-950: #02082c;
-  --color-navy-900: #041c5d;
-  --color-blue-600: #0563dd;
-  --color-blue-500: #0498f9;
-  --color-blue-300: #54bfff;
-  --color-slate-500: #6e727c;
-  --color-mist-200: #c4d9e9;
 
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
@@ -150,13 +110,10 @@
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-accent-on-navy: var(--accent-on-navy);
-  --color-muted-on-navy: var(--muted-on-navy);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  /* next/font sets --font-*-family on <html>; the theme tokens are these. */
+  /* next/font sets --font-display-family on <html>; theme token is --font-display. */
   --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
-  /* Utility face: eyebrows, data labels, numbering. Never body copy. */
-  --font-mono: var(--font-mono-family), ui-monospace, SFMono-Regular, monospace;
 
   --radius-card: 1rem;
   --radius-input: 0.625rem;

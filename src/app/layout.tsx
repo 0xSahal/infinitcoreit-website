@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Familjen_Grotesk, Public_Sans } from 'next/font/google';
 import { draftMode } from 'next/headers';
 import { VisualEditing } from 'next-sanity/visual-editing';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
@@ -14,34 +13,26 @@ import { siteConfig } from '@/config/site';
 import './globals.css';
 
 /*
- * The three faces locked by build prompt v2 §1.
+ * Familjen Grotesk (display) against Public Sans (body).
  *
- * Clash Display is not on Google Fonts, so it is self-hosted from files pulled
- * by scripts/fetch-clash-display.mjs. Four weights, roughly 59KB in total, and
- * no third-party font request at runtime.
+ * A tight Swedish neo-grotesque with real character in the g/a/y, set against
+ * an open humanist workhorse: a genuine contrast axis rather than two sans
+ * faces of the same temperament. Public Sans is the US federal design system
+ * face, which is a real conceptual fit for a firm helping people navigate the
+ * US job market.
  *
- * Geist Mono is the utility face: eyebrows, data labels and numbering. It is
- * never used for body copy.
+ * Replaces Manrope + Inter. Inter is a training-data default and the two were
+ * too alike to read as a deliberate pairing.
  */
-const clashDisplay = localFont({
+const display = Familjen_Grotesk({
   variable: '--font-display-family',
-  display: 'swap',
-  src: [
-    { path: './fonts/ClashDisplay-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/ClashDisplay-500.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/ClashDisplay-600.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/ClashDisplay-700.woff2', weight: '700', style: 'normal' },
-  ],
-});
-
-const body = Geist({
-  variable: '--font-body',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
-const mono = Geist_Mono({
-  variable: '--font-mono-family',
+const body = Public_Sans({
+  variable: '--font-body',
   subsets: ['latin'],
   display: 'swap',
 });
@@ -49,24 +40,23 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Software Development and IT Staffing`,
+    default: `${siteConfig.name} | IT Staffing, Consulting & Training`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.shortDescription,
-  // v2 §6 targets. Every US bench-sales and visa-category term is gone: they
-  // now sit outside the site's topical scope and dilute the terms above.
   keywords: [
-    'IT consulting company India',
-    'software development and staffing company',
-    'software development company India',
-    'custom software development services',
-    'IT staffing company India',
-    'IT recruitment agency India',
-    'contract staffing services India',
-    'hire software engineers India',
-    'software testing services company',
-    'cloud migration services India',
-    'DevOps consulting services',
+    'IT staffing',
+    'IT recruitment',
+    'USA IT staffing',
+    'Canada IT staffing',
+    'India IT jobs',
+    'IT placement India',
+    'IT recruitment India',
+    'talent acquisition',
+    'software development services',
+    'QA testing services',
+    'DevOps consulting',
+    'online IT training',
   ],
   openGraph: {
     type: 'website',
@@ -87,7 +77,7 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#02082c' },
+    { media: '(prefers-color-scheme: dark)', color: '#070c1c' },
   ],
 };
 
@@ -98,7 +88,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${clashDisplay.variable} ${body.variable} ${mono.variable} antialiased`}
+      className={`${display.variable} ${body.variable} antialiased`}
     >
       <head>
         {/* The splash is server-rendered so it is present from first paint.

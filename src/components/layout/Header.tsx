@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, useMotionValueEvent, useScroll } from 'motion/react';
 import { ChevronDown, Menu } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { mainNav, ctaForPath } from '@/config/navigation';
+import { mainNav, primaryCta } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { LogoFull } from '@/components/ui/Logo';
 import { CtaButton } from '@/components/ui/CtaButton';
@@ -31,8 +31,6 @@ export function Header() {
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const pathname = usePathname();
-  // v2 §4.1: on /talent/* the CTA becomes "Hire engineers".
-  const cta = ctaForPath(pathname);
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, 'change', (latest) => setCondensed(latest > 24));
@@ -205,8 +203,8 @@ export function Header() {
 
             <div className="ml-auto flex items-center gap-2.5 lg:ml-3">
               <ThemeToggle className="hidden sm:inline-flex" />
-              <CtaButton href={cta.href} size="sm" className="hidden md:inline-flex">
-                {cta.label}
+              <CtaButton href={primaryCta.href} size="sm" className="hidden md:inline-flex">
+                {primaryCta.label}
               </CtaButton>
               <button
                 type="button"

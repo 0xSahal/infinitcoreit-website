@@ -10,7 +10,7 @@ import { images } from "@/data/images";
 export const metadata: Metadata = {
   title: "Contact us",
   description:
-    "Talk to Infinit Core IT about a project to build or a role to fill. We reply within one business day.",
+    "Book a free consultation with INFINITCORE IT. Candidates, employers and training enquiries welcome.",
 };
 
 export default function ContactPage() {
@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div>
             <SectionHeading
               title="Get in touch"
-              intro="Tell us what you are building, or tell us who you need. We reply within one business day."
+              intro="Whether you are chasing your next role, your next hire, or a training cohort, start here."
             />
             <dl className="mt-10 space-y-5 border-t border-border pt-8">
               <div className="flex gap-3.5">

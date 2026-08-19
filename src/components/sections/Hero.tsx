@@ -1,31 +1,48 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { CoreLine } from '@/components/ui/CoreLine';
-import { CtaButton } from '@/components/ui/CtaButton';
-import { hero } from '@/data/homepage';
+import { images } from '@/data/images';
 
-/**
- * v2 §01. Full viewport on desktop, 88vh on mobile, navy-950 ground, the core
- * line behind the type at 40% so it never competes with it.
+/*
+ * One decisive photograph carries the fold.
+ * Light theme: light wash + dark type (matches the theme-aware header).
+ * Dark theme: navy grade + light type.
  *
- * Two primary CTAs side by side. v2 is explicit that this is the only place on
- * the page where two primary actions are acceptable, because they mirror the
- * two pillars.
+ * Deliberately absent: pill/badge, floating metric card, tracked eyebrow,
+ * dual CTA buttons as the only action. The two doors ARE the call to action.
  */
+
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+const headline = ['The interview', 'you cannot get.', 'The hire you', 'cannot make.'];
+
+const doors = [
+  {
+    label: 'I am looking for a role',
+    statement: 'Get in front of someone who can actually hire you',
+    href: '#for-you',
+  },
+  {
+    label: 'I am hiring',
+    statement: 'Fill the role, or get a team that ships',
+    href: '/contact',
+  },
+];
 
 export function Hero() {
   const reduced = useReducedMotion();
 
-  const rise = (delay: number) =>
+  const line = (i: number) =>
     reduced
       ? {}
       : {
           initial: { y: '110%' },
           animate: { y: '0%' },
-          transition: { duration: 1, delay, ease: EASE },
+          transition: { duration: 1, delay: 0.08 + i * 0.075, ease: EASE },
         };
 
   const fade = (delay: number) =>
@@ -38,45 +55,91 @@ export function Hero() {
         };
 
   return (
-    <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-navy-deep text-on-navy lg:min-h-screen">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-40">
-        <CoreLine variant="ambient" />
+    <section className="relative isolate flex min-h-[94svh] flex-col justify-end overflow-hidden bg-bg text-text-primary lg:min-h-[min(94svh,940px)] dark:bg-navy-deep dark:text-on-navy">
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image
+          src={images.hero.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center brightness-[1.12] saturate-[0.85]"
+        />
+        {/* Light: white wash only. Dark: navy grade. */}
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(255_255_255/0.97)_0%,rgb(255_255_255/0.94)_34%,rgb(255_255_255/0.72)_56%,rgb(255_255_255/0.28)_78%,rgb(255_255_255/0.08)_100%)] dark:bg-[linear-gradient(100deg,rgb(7_12_28/0.98)_0%,rgb(7_12_28/0.95)_34%,rgb(7_12_28/0.72)_56%,rgb(7_12_28/0.32)_78%,rgb(7_12_28/0.12)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.55)_0%,rgb(255_255_255/0.08)_22%,rgb(255_255_255/0.12)_62%,rgb(255_255_255/0.96)_100%)] dark:bg-[linear-gradient(to_bottom,rgb(7_12_28/0.5)_0%,rgb(7_12_28/0.06)_22%,rgb(7_12_28/0.08)_62%,rgb(7_12_28/0.97)_100%)]" />
       </div>
 
-      <Container className="relative py-24 md:py-32">
-        <motion.p
-          {...fade(0)}
-          className="font-mono text-[0.75rem] tracking-[0.24em] text-accent-on-navy uppercase"
-        >
-          {hero.eyebrow}
-        </motion.p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.04] dark:opacity-[0.055]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+        }}
+      />
 
-        <h1 className="mt-7 max-w-[15ch] font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-white">
-          {hero.headline.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.06em]">
-              <motion.span className="block" {...rise(0.1 + i * 0.09)}>
-                {line}
+      <Container className="relative flex flex-1 flex-col justify-center pt-16 pb-14 md:pt-24 lg:pb-20">
+        <h1 className="max-w-[16ch] font-display text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.0] font-medium tracking-[-0.032em] text-text-primary dark:text-white">
+          {headline.map((text, i) => (
+            <span key={text} className="block overflow-hidden pb-[0.08em]">
+              <motion.span className="block" {...line(i)}>
+                {i > 1 ? (
+                  <span className="text-text-secondary dark:text-white/55">{text}</span>
+                ) : (
+                  text
+                )}
               </motion.span>
             </span>
           ))}
         </h1>
 
         <motion.p
-          {...fade(0.4)}
-          className="mt-8 max-w-[52ch] text-[1.0625rem] leading-[1.7] text-on-navy md:text-[1.1875rem]"
+          {...fade(0.55)}
+          className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.1875rem] dark:text-white/72"
         >
-          {hero.subhead}
+          We place job seekers into India tech roles, staff teams across the US and Canada, and
+          give growing companies the engineers, testers and cloud teams to ship what is next.
         </motion.p>
-
-        <motion.div {...fade(0.55)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <CtaButton href={hero.primaryCta.href} size="lg" withArrow={false}>
-            {hero.primaryCta.label}
-          </CtaButton>
-          <CtaButton href={hero.secondaryCta.href} variant="onDark" size="lg" withArrow={false}>
-            {hero.secondaryCta.label}
-          </CtaButton>
-        </motion.div>
       </Container>
+
+      <motion.div
+        {...fade(0.72)}
+        className="relative border-t border-border bg-bg/70 backdrop-blur-[2px] dark:border-white/14 dark:bg-navy-deep/40"
+      >
+        <Container className="grid sm:grid-cols-2">
+          {doors.map((door, i) => (
+            <Link
+              key={door.href}
+              href={door.href}
+              className={[
+                'group relative flex items-start justify-between gap-6 py-7 transition-colors duration-300',
+                'hover:bg-bg-secondary focus-visible:bg-bg-secondary dark:hover:bg-white/[0.045] dark:focus-visible:bg-white/[0.045]',
+                i === 1
+                  ? 'border-t border-border sm:border-t-0 sm:border-l sm:pl-8 lg:pl-12 dark:border-white/14'
+                  : 'sm:pr-8 lg:pr-12',
+              ].join(' ')}
+            >
+              <span className="min-w-0">
+                <span className="block text-[0.9375rem] font-medium text-accent dark:text-accent-on-navy">
+                  {door.label}
+                </span>
+                <span className="mt-1.5 block max-w-[26ch] font-display text-[1.0625rem] leading-snug text-text-secondary md:text-[1.1875rem] dark:text-white/75">
+                  {door.statement}
+                </span>
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border-strong text-text-primary transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent dark:border-white/22 dark:text-white"
+              >
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </Container>
+      </motion.div>
     </section>
   );
 }

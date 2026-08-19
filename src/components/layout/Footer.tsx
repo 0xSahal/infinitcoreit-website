@@ -8,15 +8,10 @@ import { SocialIcon } from '@/components/ui/SocialIcon';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 
-/**
- * v2 §10: four columns, Services, Talent, Company, Contact. "Join our talent
- * network" sits inside Company, small and unemphasised, and is the only route
- * to the candidate capture page (v2 §4.3).
- */
 const columns = [
-  { title: 'Services', links: footerNav.services },
-  { title: 'Talent', links: footerNav.talent },
   { title: 'Company', links: footerNav.company },
+  { title: 'Services', links: footerNav.services },
+  { title: 'Policy', links: footerNav.policy },
 ] as const;
 
 export function Footer() {
@@ -73,7 +68,7 @@ export function Footer() {
                 {column.title}
               </h3>
               <ul className="mt-4 space-y-2.5">
-                {column.links.map((link: { label: string; href: string }) => (
+                {column.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -134,20 +129,9 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-border py-6 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="text-[0.8125rem] text-text-muted">
-              &copy; {new Date().getFullYear()} {name}
-            </p>
-            {footerNav.legal.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[0.8125rem] text-text-muted transition-colors hover:text-accent"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          <p className="text-[0.8125rem] text-text-muted">
+            &copy; {new Date().getFullYear()} {name}. All rights reserved.
+          </p>
           <div className="flex items-center gap-5">
             <span className="text-[0.6875rem] font-medium tracking-[0.18em] text-text-muted uppercase">
               {tagline}

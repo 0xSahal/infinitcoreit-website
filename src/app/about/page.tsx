@@ -53,6 +53,9 @@ export default function AboutPage() {
                 <p className="mt-2 font-medium text-text-primary">
                   {stat.label}
                 </p>
+                <p className="mt-1 text-[0.875rem] text-text-secondary">
+                  {stat.detail}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -81,7 +84,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Talk to us"
-        intro="Tell us what you are building, or tell us who you need."
+        intro="Whether you are chasing a role or your next hire, start with a conversation."
       />
     </>
   );

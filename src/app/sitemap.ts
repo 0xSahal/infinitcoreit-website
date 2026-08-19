@@ -1,41 +1,73 @@
-import type { MetadataRoute } from 'next';
-import { buildServices, talentServices, footerNav } from '@/config/navigation';
-import { siteConfig } from '@/config/site';
+import type { MetadataRoute } from "next";
+import {
+  footerNav,
+  insightGroups,
+  serviceGroups,
+  trainingGroups,
+} from "@/config/navigation";
+import { siteConfig } from "@/config/site";
+import { client } from "@/sanity/lib/client";
+import { SITEMAP_POSTS_QUERY } from "@/sanity/lib/queries";
+import type { SitemapPost } from "@/sanity/types";
 
-/**
- * Route map per build prompt v2 §4.2.
- *
- * The blog is deliberately absent. v2 §8 keeps it as "structure ready, not
- * launching", so the code stays on disk but the route is neither linked nor
- * indexed. Add "/blog" and the Sanity post fetch back here on the day it
- * launches.
- *
- * /talent-network is also absent on purpose: it exists to capture supply, not
- * to rank (v2 §4.3).
- */
 function collectStaticPaths(): string[] {
   const paths = new Set<string>([
-    '/',
-    '/services',
-    '/talent',
-    '/work',
-    '/about',
-    '/contact',
+    "/",
+    "/about",
+    "/contact",
+    "/blog",
+    "/services",
+    "/online-training",
+    "/webinar",
+    "/faq",
+    "/career",
+    "/testimonials",
   ]);
 
-  for (const link of buildServices) paths.add(link.href);
-  for (const link of talentServices) paths.add(link.href);
-  for (const link of footerNav.legal) paths.add(link.href);
+  for (const group of serviceGroups) {
+    for (const link of group.links) paths.add(link.href);
+  }
+  for (const group of trainingGroups) {
+    for (const link of group.links) paths.add(link.href);
+  }
+  for (const group of insightGroups) {
+    for (const link of group.links) paths.add(link.href);
+  }
+  for (const link of footerNav.company) paths.add(link.href);
+  for (const link of footerNav.services) paths.add(link.href);
+  for (const link of footerNav.policy) paths.add(link.href);
 
   return [...paths];
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
+  const staticEntries: MetadataRoute.Sitemap = collectStaticPaths().map(
+    (path) => ({
+      url: new URL(path, baseUrl).toString(),
+      changeFrequency: path === "/" ? "weekly" : "monthly",
+      priority: path === "/" ? 1 : path.startsWith("/blog") ? 0.8 : 0.6,
+    }),
+  );
 
-  return collectStaticPaths().map((path) => ({
-    url: new URL(path, baseUrl).toString(),
-    changeFrequency: path === '/' ? 'weekly' : 'monthly',
-    priority: path === '/' ? 1 : path === '/services' || path === '/talent' ? 0.8 : 0.6,
-  }));
+  let postEntries: MetadataRoute.Sitemap = [];
+  try {
+    const posts = (await client
+      .withConfig({ useCdn: false, stega: false })
+      .fetch(SITEMAP_POSTS_QUERY)) as SitemapPost[] | null;
+    postEntries = (posts || [])
+      .filter((post): post is SitemapPost & { href: string } =>
+        Boolean(post.href),
+      )
+      .map((post) => ({
+        url: new URL(post.href, baseUrl).toString(),
+        lastModified: post._updatedAt ? new Date(post._updatedAt) : undefined,
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      }));
+  } catch (error) {
+    console.error("Sitemap post fetch failed:", error);
+  }
+
+  return [...staticEntries, ...postEntries];
 }
