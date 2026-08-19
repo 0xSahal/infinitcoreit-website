@@ -40,7 +40,7 @@ const body = Public_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | IT Staffing, Consulting & Training`,
+    default: `${siteConfig.name} | Software Development & IT Staffing`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.shortDescription,

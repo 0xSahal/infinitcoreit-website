@@ -18,17 +18,17 @@ import { images } from '@/data/images';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const headline = ['We build', 'the software.', 'Or we build', 'your team.'];
+const headline = ['We build', 'your software.', 'We staff', 'your team.'];
 
 const doors = [
   {
     label: 'Start a project',
-    statement: 'You bring the problem. We design, build and ship it, then keep it running',
+    statement: 'Software, web, QA and cloud, delivered end to end by our own team',
     href: '/contact',
   },
   {
     label: 'Hire engineers',
-    statement: 'You need people. We source, screen and place engineers who contribute from week one',
+    statement: 'Contract, contract-to-hire, permanent placement and dedicated teams',
     href: '/contact?enquiry=hiring',
   },
 ];
@@ -99,8 +99,9 @@ export function Hero() {
           {...fade(0.55)}
           className="mt-8 max-w-[58ch] text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.1875rem] dark:text-white/72"
         >
-          Product engineering for companies worldwide. Vetted engineers placed with teams
-          across India.
+          Two halves of one business. We design, build and ship products for companies in the
+          US, Canada, the UK and the Gulf. And we place screened engineers with teams across
+          India, shortlisted in five working days.
         </motion.p>
       </Container>
 
